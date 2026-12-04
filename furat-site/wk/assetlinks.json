@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "dev.pages.sool0.twa",
+        "sha256_cert_fingerprints": ["D7:54:79:31:DF:FF:09:15:3F:63:8A:3F:2D:80:22:74:51:1D:58:63:63:C9:68:85:0E:38:96:23:99:18:94:1F"]
+      }
+    }]

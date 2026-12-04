@@ -1,0 +1,15 @@
+/wk/assetlinks.json
+  Content-Type: application/json
+  Access-Control-Allow-Origin: *
+/.well-known/assetlinks.json
+  Content-Type: application/json
+
+/OneSignalSDKWorker.js
+  Cache-Control: no-cache
+/
+  Cache-Control: no-cache
+
+/icon-*.png
+  Cache-Control: public, max-age=604800
+/manifest.json
+  Cache-Control: public, max-age=86400
