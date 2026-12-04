@@ -29,12 +29,12 @@ OneSignalDeferred.push(async function(OneSignal){
     serviceWorkerPath: "OneSignalSDKWorker.js",
     serviceWorkerParam: { scope: "/" },
     allowLocalhostAsSecureOrigin: true,
-    welcomeNotification: { title: "إعدادية الفرات للبنين", message: "🔔 تم تفعيل الإشعارات بنجاح — ستصلك أخبار صفك وواجباته فوراً" }
+    welcomeNotification: { title: "إعدادية الفرات للبنين", message: "تم تفعيل الإشعارات بنجاح — ستصلك أخبار صفك وواجباته فوراً" }
   });
   try { if (!(typeof me !== 'undefined' && me)) OneSignal.Slidedown.promptPush(); } catch(e) {}
 });
 </script>
-<link rel="stylesheet" href="/css/app.css?v=17">
+<link rel="stylesheet" href="/css/app.css?v=18">
 </head>
 <body>
 <div id="lux" aria-hidden="true">
@@ -120,7 +120,9 @@ OneSignalDeferred.push(async function(OneSignal){
       <button class="bchip out" onclick="logout()" aria-label="تسجيل الخروج" title="تسجيل الخروج"><i class="fa-solid fa-right-from-bracket"></i></button>
     </div>
   </div>
-</div></header>
+</div>
+<svg class="river" viewBox="0 0 400 34" preserveAspectRatio="none" aria-hidden="true"><path class="r2" d="M0 24 C 60 12, 110 32, 170 22 S 280 10, 330 22 S 380 30, 400 20"/><path class="r1" d="M0 20 C 50 30, 100 8, 160 18 S 270 32, 320 16 S 375 8, 400 16"/></svg>
+</header>
 <div id="netBar" class="hidden" role="status" aria-live="polite"></div>
 
 <main class="main" id="main" tabindex="-1">
@@ -149,12 +151,12 @@ OneSignalDeferred.push(async function(OneSignal){
         <div class="fg"><label><i class="fa-solid fa-users"></i> إرسال إلى صف محدد:</label><select id="nClass" class="fc"></select></div>
         <div class="camrow">
           <button type="button" class="bp" onclick="pubNews(event,'class')"><i class="fa-solid fa-paper-plane"></i> نشر للصف المحدد</button>
-          <button type="button" class="bp" style="background:var(--gold);color:#0B192C" onclick="pubNews(event,'all')"><i class="fa-solid fa-bullhorn"></i> نشر للجميع 📣</button>
+          <button type="button" class="bp" style="background:var(--gold);color:#0B192C" onclick="pubNews(event,'all')"><i class="fa-solid fa-bullhorn"></i> نشر للجميع</button>
         </div>
       </form>
     </div>
     <div id="pinWrap" class="pwrap hidden"><div class="pstrip-h"><i class="fa-solid fa-thumbtack"></i><span>إعلانات مهمة</span><small id="pinCnt"></small></div><div id="pinStrip" class="pstrip"></div><div id="pinDots" class="pdots"></div></div>
-    <div class="card"><h2 class="ct"><i class="fa-solid fa-newspaper"></i> الأخبار والإعلانات</h2><select id="nFilter" class="fc sbar hidden" onchange="renderNews()"></select><input id="qNews" type="search" autocomplete="off" enterkeyhint="search" class="fc sbar" placeholder="🔍 ابحث في الأخبار…" oninput="renderNews()"><div id="newsFeed"></div></div>
+    <div class="card"><h2 class="ct"><i class="fa-solid fa-newspaper"></i> الأخبار والإعلانات</h2><select id="nFilter" class="fc sbar hidden" onchange="renderNews()"></select><input id="qNews" type="search" autocomplete="off" enterkeyhint="search" class="fc sbar" placeholder="ابحث في الأخبار…" oninput="renderNews()"><div id="newsFeed"></div></div>
   </div>
 
   <div id="tabHw" class="sec hidden">
@@ -186,7 +188,7 @@ OneSignalDeferred.push(async function(OneSignal){
     </div>
     <div class="card"><h2 class="ct"><i class="fa-solid fa-book-open"></i> الواجبات</h2>
       <select id="hFilter" class="fc" style="margin-bottom:1rem" onchange="renderHw()"></select>
-      <input id="qHw" type="search" autocomplete="off" enterkeyhint="search" class="fc sbar" placeholder="🔍 ابحث في الواجبات…" oninput="renderHw()"><div id="hwFeed"></div>
+      <input id="qHw" type="search" autocomplete="off" enterkeyhint="search" class="fc sbar" placeholder="ابحث في الواجبات…" oninput="renderHw()"><div id="hwFeed"></div>
     </div>
   </div>
 
@@ -226,11 +228,11 @@ OneSignalDeferred.push(async function(OneSignal){
       <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1rem">
         <select id="sFilter" class="fc" style="flex:2;min-width:130px" onchange="fillSec();editSched=false;renderSched()"></select>
         <select id="sSec" class="fc" style="flex:1;min-width:80px" onchange="editSched=false;renderSched()"></select>
-        <button id="sEditBtn" class="bp hidden" style="width:auto;padding:.6rem 1rem" onclick="toggleSchedEdit()">✏️ تعديل الجدول</button>
+        <button id="sEditBtn" class="bp hidden" style="width:auto;padding:.6rem 1rem" onclick="toggleSchedEdit()"><i class="fa-solid fa-pen"></i> تعديل الجدول</button>
       </div>
       <div class="xbar"><button class="xp" onclick="exportSched('pdf',this)"><i class="fa-solid fa-file-pdf"></i> تصدير <bdi>PDF</bdi></button><button class="xe" onclick="exportSched('xlsx',this)"><i class="fa-solid fa-file-excel"></i> تصدير <bdi>Excel</bdi></button></div>
       <div id="schedBox" class="tr"></div>
-      <button id="sSaveBtn" class="bp hidden" style="margin-top:1rem" onclick="saveSched()">💾 حفظ الجدول</button>
+      <button id="sSaveBtn" class="bp hidden" style="margin-top:1rem" onclick="saveSched()"><i class="fa-solid fa-floppy-disk"></i> حفظ الجدول</button>
     </div>
   </div>
 
@@ -246,7 +248,7 @@ OneSignalDeferred.push(async function(OneSignal){
       <h2 class="ct"><i class="fa-solid fa-clock-rotate-left"></i> سجل الإجراءات</h2>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:.7rem">
         <select id="logKind" class="fc" onchange="renderLogs()"><option value="">كل الإجراءات</option><option value="news">الأخبار</option><option value="homeworks">الواجبات</option><option value="grades">الدرجات</option><option value="users">حسابات الكادر</option><option value="schedule">الجدول</option></select>
-        <input id="qLog" type="search" autocomplete="off" enterkeyhint="search" class="fc" placeholder="🔍 اسم أو نص" oninput="renderLogs()">
+        <input id="qLog" type="search" autocomplete="off" enterkeyhint="search" class="fc" placeholder="اسم أو نص" oninput="renderLogs()">
       </div>
       <div id="logBox" style="max-height:420px;overflow-y:auto"></div>
     </div>
@@ -278,7 +280,7 @@ OneSignalDeferred.push(async function(OneSignal){
   <form onsubmit="login(event)">
     <div class="fg"><label>اسم المستخدم:</label><input id="lUser" name="username" class="fc" required autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"></div>
     <div class="fg"><label>كلمة السر:</label><input id="lPass" name="password" type="password" class="fc" required autocomplete="current-password"></div>
-    <button class="bp">دخول 🚀</button>
+    <button class="bp"><i class="fa-solid fa-right-to-bracket"></i> دخول</button>
   </form>
 </div></div>
 
@@ -296,7 +298,7 @@ OneSignalDeferred.push(async function(OneSignal){
     <div class="fg"><label>المستخدم:</label><input id="eUser" class="fc" required></div>
     <div class="fg"><label>كلمة سر جديدة (اتركها فارغة لعدم التغيير):</label><input id="ePass" type="password" autocomplete="new-password" class="fc" placeholder="••••"></div>
     <div class="fg"><label>الرتبة:</label><select id="eRole" class="fc"><option value="teacher">مدرس</option><option value="vice">معاون</option><option value="manager">مدير</option></select></div>
-    <button class="bp">حفظ 💾</button>
+    <button class="bp"><i class="fa-solid fa-floppy-disk"></i> حفظ</button>
   </form>
 </div></div>
 
@@ -304,10 +306,10 @@ OneSignalDeferred.push(async function(OneSignal){
   <div class="mh"><h3 id="eiTitle"><i class="fa-solid fa-pen-to-square"></i> تعديل</h3><button type="button" onclick="hide('editItemM')"><i class="fa-solid fa-xmark"></i></button></div>
   <form onsubmit="saveItemEdit(event)">
     <div class="fg"><label>النص:</label><textarea id="eiText" class="fc" rows="5"></textarea></div>
-    <div class="fg"><label>الصور (اضغط ✕ لحذف صورة محددة):</label><div id="eiImgs" class="gthumbs"></div>
-      <button type="button" id="eiAll" class="bp" style="background:var(--red);margin-top:.7rem;max-width:230px" onclick="eiClear()">🗑 حذف كل الصور</button></div>
+    <div class="fg"><label>الصور (اضغط زر الحذف على الصورة لإزالتها):</label><div id="eiImgs" class="gthumbs"></div>
+      <button type="button" id="eiAll" class="bp" style="background:var(--red);margin-top:.7rem;max-width:230px" onclick="eiClear()"><i class="fa-solid fa-trash-can"></i> حذف كل الصور</button></div>
     <div id="eiExtra"></div>
-    <button class="bp" id="eiSave" style="margin-top:.8rem">حفظ التعديل 💾</button>
+    <button class="bp" id="eiSave" style="margin-top:.8rem"><i class="fa-solid fa-floppy-disk"></i> حفظ التعديل</button>
   </form>
 </div></div>
 
@@ -321,7 +323,7 @@ OneSignalDeferred.push(async function(OneSignal){
       <input type="file" id="pCam" class="hidden" accept="image/*" capture="user"><input type="file" id="pAv" class="hidden" accept="image/*"></div>
     <div class="fg"><label>الاسم:</label><input id="pName" class="fc" required></div>
     <div class="fg"><label>كلمة سر جديدة (اتركها فارغة لعدم التغيير):</label><input id="pPass" type="password" autocomplete="new-password" class="fc" placeholder="••••"></div>
-    <button class="bp">حفظ 💾</button>
+    <button class="bp"><i class="fa-solid fa-floppy-disk"></i> حفظ</button>
   </form>
 </div></div>
 
@@ -351,11 +353,11 @@ OneSignalDeferred.push(async function(OneSignal){
   <button class="ni" onclick="tab('tabSched',this)"><i class="fa-solid fa-calendar-week"></i><span>الجدول</span></button>
   <button id="navStaff" class="ni hidden" onclick="tab('tabStaff',this)"><i class="fa-solid fa-chalkboard-user"></i><span>إدارة</span></button>
 </div>
-<footer>جميع الحقوق محفوظة &copy; 2026 - <span style="color:var(--lgold);font-weight:700">إعدادية الفرات للبنين</span> 🌟</footer>
+<footer>جميع الحقوق محفوظة &copy; 2026 - <span style="color:var(--lgold);font-weight:700">إعدادية الفرات للبنين</span></footer>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<script src="/js/app.js?v=17"></script>
-<script src="/js/motion.js?v=17"></script>
+<script src="/js/app.js?v=18"></script>
+<script src="/js/motion.js?v=18"></script>
 </body>
 </html>

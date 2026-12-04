@@ -140,3 +140,20 @@ document.addEventListener('keydown',e=>{
     else if(!e.shiftKey&&cur===z){ e.preventDefault(); a.focus(); }
   }
 });
+
+/* عدّاد متحرك لأرقام الإحصائيات: يبدأ من القيمة السابقة لا من الصفر، فيُظهر التغيّر فقط */
+{
+  const prev=new Map();
+  const count=box=>{
+    box.querySelectorAll('.stl>b:last-child,.stl>span:last-child').forEach((el,i)=>{
+      if(el.children.length) return; const s=el.textContent.trim(); if(!/^\d+$/.test(s)) return;
+      const to=+s, from=prev.has(i)?prev.get(i):0; prev.set(i,to);
+      if(from===to||RM()) return;
+      const t0=performance.now(), d=Math.min(900,350+Math.abs(to-from)*40);
+      el.textContent=from;
+      (function f(t){ const k=Math.min(1,(t-t0)/d), e=1-Math.pow(1-k,4); el.textContent=Math.round(from+(to-from)*e); if(k<1) requestAnimationFrame(f); })(t0);
+    });
+  };
+  const _rs=renderStats;
+  renderStats=function(){ _rs.apply(this,arguments); const b=$('statsBox'); if(b&&b.offsetParent!==null) count(b); };
+}
