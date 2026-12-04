@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>إعدادية الفرات للبنين</title>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#0B192C">
@@ -34,7 +34,7 @@ OneSignalDeferred.push(async function(OneSignal){
   try { if (!(typeof me !== 'undefined' && me)) OneSignal.Slidedown.promptPush(); } catch(e) {}
 });
 </script>
-<link rel="stylesheet" href="/css/app.css?v=15">
+<link rel="stylesheet" href="/css/app.css?v=16">
 </head>
 <body>
 <div id="lux" aria-hidden="true">
@@ -98,7 +98,8 @@ OneSignalDeferred.push(async function(OneSignal){
   L.addEventListener('click',function(){ minT=0; window.LUX.done(); });
 })();
 </script>
-<div id="toast"></div>
+<a class="skip" href="#main">تخطي إلى المحتوى</a>
+<div id="toast" role="status" aria-live="polite"></div>
 <div id="xsheet"></div>
 
 <header><div class="hc">
@@ -107,27 +108,27 @@ OneSignalDeferred.push(async function(OneSignal){
     <div><h1>إعدادية الفرات للبنين</h1><p>النظام التعليمي والإداري المتطور <i class="fa-solid fa-star" style="font-size:.8em"></i></p></div>
   </div>
   <div class="header-right">
-    <button id="helpBtn" class="lbtn" style="width:42px;padding:.5rem;animation:none" onclick="startTour(true)" title="شرح طريقة الاستخدام"><i class="fa-solid fa-circle-question"></i></button>
-    <button id="themeBtn" class="lbtn" style="width:42px;padding:.5rem;animation:none" onclick="luxTheme()" title="الوضع الليلي"><i class="fa-solid fa-moon"></i></button>
-    <button id="notifBtn" class="lbtn hidden" style="width:42px;padding:.5rem;animation:none" onclick="nfClick()" title="الإشعارات"><i class="fa-solid fa-bell"></i></button>
-    <button id="classChip" class="lbtn hidden" style="background:var(--gold);color:var(--navy);animation:none;max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" onclick="openClass()"></button>
+    <button id="helpBtn" class="lbtn ic" onclick="startTour(true)" title="شرح طريقة الاستخدام" aria-label="شرح طريقة الاستخدام"><i class="fa-solid fa-circle-question"></i></button>
+    <button id="themeBtn" class="lbtn ic" onclick="luxTheme()" title="الوضع الليلي" aria-label="تبديل الوضع الليلي"><i class="fa-solid fa-moon"></i></button>
+    <button id="notifBtn" class="lbtn ic hidden" onclick="nfClick()" title="الإشعارات" aria-label="الإشعارات"><i class="fa-solid fa-bell"></i></button>
+    <button id="classChip" class="lbtn hidden" onclick="openClass()"></button>
     <button id="loginBtn" class="lbtn" onclick="show('loginM')"><i class="fa-solid fa-lock"></i> تسجيل</button>
     <div id="badge" class="badge hidden">
-      <img id="bAv"><b id="bName" style="font-size:.85rem;color:var(--navy)"></b>
+      <img id="bAv" alt="" width="30" height="30" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><b id="bName" style="font-size:.85rem;color:var(--navy)"></b>
       <span id="bRole" style="color:#fff;padding:.15rem .6rem;border-radius:15px;font-size:.75rem"></span>
-      <button onclick="openProfile()" style="background:var(--navy2);color:#fff;border:0;padding:.25rem .5rem;border-radius:6px;cursor:pointer"><i class="fa-solid fa-user-pen"></i></button>
-      <button onclick="logout()" style="background:none;border:0;color:var(--red);cursor:pointer"><i class="fa-solid fa-right-from-bracket"></i></button>
+      <button class="bchip" onclick="openProfile()" aria-label="تعديل البروفايل" title="تعديل البروفايل"><i class="fa-solid fa-user-pen"></i></button>
+      <button class="bchip out" onclick="logout()" aria-label="تسجيل الخروج" title="تسجيل الخروج"><i class="fa-solid fa-right-from-bracket"></i></button>
     </div>
   </div>
 </div></header>
-<div id="netBar" class="hidden"></div>
+<div id="netBar" class="hidden" role="status" aria-live="polite"></div>
 
-<div class="main">
+<main class="main" id="main" tabindex="-1">
   <div id="dq" class="dq"></div>
   <div id="tabNews" class="sec">
     <div id="welcome" class="wel"><small id="welSm"></small><h2 id="welH"></h2><div id="welChips" class="wchips"></div></div>
-    <div id="newsBox" class="card hidden" style="border-top:5px solid var(--gold)">
-      <div class="ct"><i class="fa-solid fa-bullhorn"></i> نشر خبر أو إعلان</div>
+    <div id="newsBox" class="card pub hidden">
+      <h2 class="ct"><i class="fa-solid fa-bullhorn"></i> نشر خبر أو إعلان</h2>
       <form onsubmit="return false">
         <div class="fg"><label>نص الخبر:</label><textarea id="nText" class="fc" rows="3" required></textarea></div>
         <div class="fg"><label><i class="fa-solid fa-images"></i> صور:</label>
@@ -140,9 +141,9 @@ OneSignalDeferred.push(async function(OneSignal){
           <div id="nThumbs" class="gthumbs"></div>
           <div style="font-size:.75rem;color:var(--mut);margin-top:.4rem">يمكنك إضافة أكثر من صورة (حتى 8).</div>
         </div>
-        <div class="fg"><label><i class="fa-solid fa-video"></i> فيديو (حتى 90MB):</label><input type="file" id="nVid" class="fc" accept="video/*"></div>
-        <div class="fg"><label><i class="fa-solid fa-file-pdf"></i> ملف PDF (اختياري، حتى 25MB):</label>
-          <button type="button" class="bp" style="background:var(--navy2);max-width:240px" onclick="$('nPdf').click()"><i class="fa-solid fa-file-pdf"></i> إرفاق ملف PDF</button>
+        <div class="fg"><label><i class="fa-solid fa-video"></i> فيديو (حتى <bdi>90&nbsp;MB</bdi>):</label><input type="file" id="nVid" class="fc" accept="video/*"></div>
+        <div class="fg"><label><i class="fa-solid fa-file-pdf"></i> ملف <bdi>PDF</bdi> (اختياري، حتى <bdi>25&nbsp;MB</bdi>):</label>
+          <button type="button" class="bp" style="background:var(--navy2);max-width:240px" onclick="$('nPdf').click()"><i class="fa-solid fa-file-pdf"></i> إرفاق ملف <bdi>PDF</bdi></button>
           <input type="file" id="nPdf" class="hidden" accept="application/pdf,.pdf"><div id="nPdfName" class="pdfname"></div></div>
         <div class="fg vrec" data-k="n"></div>
         <div class="fg"><label><i class="fa-solid fa-users"></i> إرسال إلى صف محدد:</label><select id="nClass" class="fc"></select></div>
@@ -153,12 +154,12 @@ OneSignalDeferred.push(async function(OneSignal){
       </form>
     </div>
     <div id="pinWrap" class="pwrap hidden"><div class="pstrip-h"><i class="fa-solid fa-thumbtack"></i><span>إعلانات مهمة</span><small id="pinCnt"></small></div><div id="pinStrip" class="pstrip"></div><div id="pinDots" class="pdots"></div></div>
-    <div class="card"><div class="ct"><i class="fa-solid fa-newspaper"></i> الأخبار والإعلانات</div><select id="nFilter" class="fc sbar hidden" onchange="renderNews()"></select><input id="qNews" class="fc sbar" placeholder="🔍 ابحث في الأخبار..." oninput="renderNews()"><div id="newsFeed"></div></div>
+    <div class="card"><h2 class="ct"><i class="fa-solid fa-newspaper"></i> الأخبار والإعلانات</h2><select id="nFilter" class="fc sbar hidden" onchange="renderNews()"></select><input id="qNews" type="search" autocomplete="off" enterkeyhint="search" class="fc sbar" placeholder="🔍 ابحث في الأخبار…" oninput="renderNews()"><div id="newsFeed"></div></div>
   </div>
 
   <div id="tabHw" class="sec hidden">
-    <div id="hwBox" class="card hidden" style="border-top:5px solid var(--gold)">
-      <div class="ct"><i class="fa-solid fa-pen-to-square"></i> نشر واجب (يُحذف بعد شهرين)</div>
+    <div id="hwBox" class="card pub hidden">
+      <h2 class="ct"><i class="fa-solid fa-pen-to-square"></i> نشر واجب (يُحذف بعد شهرين)</h2>
       <form onsubmit="pubHw(event)">
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.9rem;margin-bottom:.9rem">
           <div><label>الشعبة:</label><select id="hClass" class="fc"></select></div>
@@ -175,23 +176,23 @@ OneSignalDeferred.push(async function(OneSignal){
           <div id="hThumbs" class="gthumbs"></div>
           <div style="font-size:.75rem;color:var(--mut);margin-top:.4rem">يمكنك إضافة أكثر من صورة (حتى 8).</div>
         </div>
-        <div class="fg"><label><i class="fa-solid fa-video"></i> فيديو (حتى 90MB):</label><input type="file" id="hVid" class="fc" accept="video/*"></div>
-        <div class="fg"><label><i class="fa-solid fa-file-pdf"></i> ملف PDF (اختياري، حتى 25MB):</label>
-          <button type="button" class="bp" style="background:var(--navy2);max-width:240px" onclick="$('hPdf').click()"><i class="fa-solid fa-file-pdf"></i> إرفاق ملف PDF</button>
+        <div class="fg"><label><i class="fa-solid fa-video"></i> فيديو (حتى <bdi>90&nbsp;MB</bdi>):</label><input type="file" id="hVid" class="fc" accept="video/*"></div>
+        <div class="fg"><label><i class="fa-solid fa-file-pdf"></i> ملف <bdi>PDF</bdi> (اختياري، حتى <bdi>25&nbsp;MB</bdi>):</label>
+          <button type="button" class="bp" style="background:var(--navy2);max-width:240px" onclick="$('hPdf').click()"><i class="fa-solid fa-file-pdf"></i> إرفاق ملف <bdi>PDF</bdi></button>
           <input type="file" id="hPdf" class="hidden" accept="application/pdf,.pdf"><div id="hPdfName" class="pdfname"></div></div>
         <div class="fg vrec" data-k="h"></div>
         <button class="bp" style="max-width:220px"><i class="fa-solid fa-paper-plane"></i> نشر الواجب</button>
       </form>
     </div>
-    <div class="card"><div class="ct"><i class="fa-solid fa-book-open"></i> الواجبات</div>
+    <div class="card"><h2 class="ct"><i class="fa-solid fa-book-open"></i> الواجبات</h2>
       <select id="hFilter" class="fc" style="margin-bottom:1rem" onchange="renderHw()"></select>
-      <input id="qHw" class="fc sbar" placeholder="🔍 ابحث في الواجبات (مادة، نص، مدرس)..." oninput="renderHw()"><div id="hwFeed"></div>
+      <input id="qHw" type="search" autocomplete="off" enterkeyhint="search" class="fc sbar" placeholder="🔍 ابحث في الواجبات…" oninput="renderHw()"><div id="hwFeed"></div>
     </div>
   </div>
 
   <div id="tabGrades" class="sec hidden">
-    <div id="grBox" class="card hidden" style="border-top:5px solid var(--gold)">
-      <div class="ct"><i class="fa-solid fa-clipboard-list"></i> نشر درجات امتحان</div>
+    <div id="grBox" class="card pub hidden">
+      <h2 class="ct"><i class="fa-solid fa-clipboard-list"></i> نشر درجات امتحان</h2>
       <form onsubmit="pubGrade(event)">
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.9rem;margin-bottom:.9rem">
           <div><label>الصف / الشعبة:</label><select id="gClass" class="fc"></select></div>
@@ -213,44 +214,44 @@ OneSignalDeferred.push(async function(OneSignal){
         <button id="gBtn" class="bp" style="max-width:220px"><i class="fa-solid fa-paper-plane"></i> نشر الدرجات</button>
       </form>
     </div>
-    <div class="card"><div class="ct"><i class="fa-solid fa-square-poll-vertical"></i> درجات الامتحانات</div>
+    <div class="card"><h2 class="ct"><i class="fa-solid fa-square-poll-vertical"></i> درجات الامتحانات</h2>
       <select id="gFilter" class="fc" style="margin-bottom:1rem" onchange="renderGrades()"></select>
-      <div class="xbar"><button class="xp" onclick="exportGrades('pdf',this)"><i class="fa-solid fa-file-pdf"></i> تصدير PDF</button><button class="xe" onclick="exportGrades('xlsx',this)"><i class="fa-solid fa-file-excel"></i> تصدير Excel</button></div>
+      <div class="xbar"><button class="xp" onclick="exportGrades('pdf',this)"><i class="fa-solid fa-file-pdf"></i> تصدير <bdi>PDF</bdi></button><button class="xe" onclick="exportGrades('xlsx',this)"><i class="fa-solid fa-file-excel"></i> تصدير <bdi>Excel</bdi></button></div>
       <div id="grFeed"></div>
     </div>
   </div>
 
   <div id="tabSched" class="sec hidden">
-    <div class="card"><div class="ct"><i class="fa-solid fa-calendar-week"></i> الجدول الأسبوعي</div>
+    <div class="card"><h2 class="ct"><i class="fa-solid fa-calendar-week"></i> الجدول الأسبوعي</h2>
       <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1rem">
         <select id="sFilter" class="fc" style="flex:2;min-width:130px" onchange="fillSec();editSched=false;renderSched()"></select>
         <select id="sSec" class="fc" style="flex:1;min-width:80px" onchange="editSched=false;renderSched()"></select>
         <button id="sEditBtn" class="bp hidden" style="width:auto;padding:.6rem 1rem" onclick="toggleSchedEdit()">✏️ تعديل الجدول</button>
       </div>
-      <div class="xbar"><button class="xp" onclick="exportSched('pdf',this)"><i class="fa-solid fa-file-pdf"></i> تصدير PDF</button><button class="xe" onclick="exportSched('xlsx',this)"><i class="fa-solid fa-file-excel"></i> تصدير Excel</button></div>
+      <div class="xbar"><button class="xp" onclick="exportSched('pdf',this)"><i class="fa-solid fa-file-pdf"></i> تصدير <bdi>PDF</bdi></button><button class="xe" onclick="exportSched('xlsx',this)"><i class="fa-solid fa-file-excel"></i> تصدير <bdi>Excel</bdi></button></div>
       <div id="schedBox" class="tr"></div>
       <button id="sSaveBtn" class="bp hidden" style="margin-top:1rem" onclick="saveSched()">💾 حفظ الجدول</button>
     </div>
   </div>
 
   <div id="tabStaff" class="sec hidden">
-    <div class="card"><div class="ct"><i class="fa-solid fa-chalkboard-user"></i> الكادر (للإدارة والمعاون)</div>
+    <div class="card"><h2 class="ct"><i class="fa-solid fa-chalkboard-user"></i> الكادر (للإدارة والمعاون)</h2>
       <div class="tr"><table><thead><tr><th>الصورة</th><th>الاسم</th><th>الرتبة</th><th>المستخدم</th><th>إجراءات</th></tr></thead><tbody id="staffBody"></tbody></table></div>
     </div>
-    <div class="card" style="border-top:5px solid var(--navy2)">
-      <div class="ct"><i class="fa-solid fa-chart-simple"></i> إحصائيات</div>
+    <div class="card pub navy">
+      <h2 class="ct"><i class="fa-solid fa-chart-simple"></i> إحصائيات</h2>
       <div id="statsBox"></div>
     </div>
     <div class="card">
-      <div class="ct"><i class="fa-solid fa-clock-rotate-left"></i> سجل الإجراءات</div>
+      <h2 class="ct"><i class="fa-solid fa-clock-rotate-left"></i> سجل الإجراءات</h2>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:.7rem">
         <select id="logKind" class="fc" onchange="renderLogs()"><option value="">كل الإجراءات</option><option value="news">الأخبار</option><option value="homeworks">الواجبات</option><option value="grades">الدرجات</option><option value="users">حسابات الكادر</option><option value="schedule">الجدول</option></select>
-        <input id="qLog" class="fc" placeholder="🔍 اسم أو نص" oninput="renderLogs()">
+        <input id="qLog" type="search" autocomplete="off" enterkeyhint="search" class="fc" placeholder="🔍 اسم أو نص" oninput="renderLogs()">
       </div>
       <div id="logBox" style="max-height:420px;overflow-y:auto"></div>
     </div>
-    <div class="card" style="border-top:5px solid var(--gold)">
-      <div class="ct"><i class="fa-solid fa-user-plus"></i> إضافة كادر جديد</div>
+    <div class="card pub">
+      <h2 class="ct"><i class="fa-solid fa-user-plus"></i> إضافة كادر جديد</h2>
       <form onsubmit="addStaff(event)" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.9rem">
         <div><label>الاسم:</label><input id="sName" class="fc" required></div>
         <div><label>الرتبة:</label><select id="sRole" class="fc"><option value="teacher">مدرس</option><option value="vice">معاون</option><option value="manager">مدير</option></select></div>
@@ -263,32 +264,32 @@ OneSignalDeferred.push(async function(OneSignal){
           </div>
           <input type="file" id="sCam" class="hidden" accept="image/*" capture="user">
           <input type="file" id="sAv" class="hidden" accept="image/*">
-          <div class="gthumbs"><img id="sPrev" alt="" class="hidden"></div>
+          <div class="gthumbs"><img id="sPrev" alt="" class="hidden" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="></div>
         </div>
         <button class="bp" style="grid-column:1/-1"><i class="fa-solid fa-user-check"></i> حفظ</button>
       </form>
     </div>
   </div>
-</div>
+</main>
 
 <div id="loginM" class="modal hidden"><div class="mb">
-  <div class="mh"><h3><i class="fa-solid fa-lock"></i> تسجيل دخول الكادر</h3><button onclick="hide('loginM')"><i class="fa-solid fa-xmark"></i></button></div>
+  <div class="mh"><h3><i class="fa-solid fa-lock"></i> تسجيل دخول الكادر</h3><button type="button" onclick="hide(\'loginM\')" aria-label="إغلاق"><i class="fa-solid fa-xmark"></i></button></div>
   <svg class="lg-login" viewBox="0 0 200 200"><path class="p1" d="M100 30L130 85 100 100 70 85Z" fill="#D4AF37"/><path class="p2" d="M70 105L100 120 130 105 150 135 100 160 50 135Z" fill="#F3E5AB"/><path class="p3" d="M40 168H160V174H40Z" fill="#F3E5AB"/></svg><div class="lg-ttl">إعدادية الفرات للبنين</div>
   <form onsubmit="login(event)">
-    <div class="fg"><label>اسم المستخدم:</label><input id="lUser" class="fc" required></div>
-    <div class="fg"><label>كلمة السر:</label><input id="lPass" type="password" class="fc" required></div>
+    <div class="fg"><label>اسم المستخدم:</label><input id="lUser" name="username" class="fc" required autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"></div>
+    <div class="fg"><label>كلمة السر:</label><input id="lPass" name="password" type="password" class="fc" required autocomplete="current-password"></div>
     <button class="bp">دخول 🚀</button>
   </form>
 </div></div>
 
 <div id="classM" class="modal hidden" style="z-index:5000"><div class="mb" style="text-align:center">
-  <div class="mh"><h3><i class="fa-solid fa-graduation-cap"></i> اختر صفك الدراسي</h3><button id="classX" class="hidden" onclick="hide('classM')"><i class="fa-solid fa-xmark"></i></button></div>
+  <div class="mh"><h3><i class="fa-solid fa-graduation-cap"></i> اختر صفك الدراسي</h3><button id="classX" type="button" class="hidden" onclick="hide('classM')" aria-label="إغلاق"><i class="fa-solid fa-xmark"></i></button></div>
   <p style="color:var(--mut);font-size:.85rem;margin-bottom:1rem">ستصلك إشعارات الواجبات والأخبار الخاصة بصفك فقط، ويبقى اختيارك محفوظاً.</p>
   <div id="classList"></div>
 </div></div>
 
 <div id="editM" class="modal hidden"><div class="mb">
-  <div class="mh"><h3><i class="fa-solid fa-user-pen"></i> تعديل بيانات الكادر</h3><button onclick="hide('editM')"><i class="fa-solid fa-xmark"></i></button></div>
+  <div class="mh"><h3><i class="fa-solid fa-user-pen"></i> تعديل بيانات الكادر</h3><button type="button" onclick="hide(\'editM\')" aria-label="إغلاق"><i class="fa-solid fa-xmark"></i></button></div>
   <form onsubmit="saveEdit(event)">
     <input type="hidden" id="eId">
     <div class="fg"><label>الاسم:</label><input id="eName" class="fc" required></div>
@@ -311,9 +312,9 @@ OneSignalDeferred.push(async function(OneSignal){
 </div></div>
 
 <div id="profM" class="modal hidden"><div class="mb">
-  <div class="mh"><h3><i class="fa-solid fa-circle-user"></i> بروفايلي</h3><button onclick="hide('profM')"><i class="fa-solid fa-xmark"></i></button></div>
+  <div class="mh"><h3><i class="fa-solid fa-circle-user"></i> بروفايلي</h3><button type="button" onclick="hide(\'profM\')" aria-label="إغلاق"><i class="fa-solid fa-xmark"></i></button></div>
   <form onsubmit="saveProfile(event)">
-    <div class="fg" style="text-align:center"><img id="pPrev" style="width:75px;height:75px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)"><div class="camrow" style="margin-top:.6rem">
+    <div class="fg" style="text-align:center"><img id="pPrev" alt="" width="75" height="75" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" style="width:75px;height:75px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)"><div class="camrow" style="margin-top:.6rem">
         <button type="button" class="bp" onclick="$('pCam').click()"><i class="fa-solid fa-camera"></i> التقاط صورة</button>
         <button type="button" class="bp" style="background:var(--navy2)" onclick="$('pAv').click()"><i class="fa-solid fa-images"></i> من المعرض</button>
       </div>
@@ -326,14 +327,14 @@ OneSignalDeferred.push(async function(OneSignal){
 
 <div id="lb" class="hidden">
   <div class="lbbar">
-    <button onclick="saveImg()" title="حفظ الصورة"><i class="fa-solid fa-download"></i></button>
-    <button onclick="zoom(.3)" title="تكبير"><i class="fa-solid fa-plus"></i></button>
-    <button onclick="zoom(-.3)" title="تصغير"><i class="fa-solid fa-minus"></i></button>
-    <button onclick="resetZ()" title="إعادة"><i class="fa-solid fa-rotate-left"></i></button>
-    <button onclick="closeLb()" title="إغلاق"><i class="fa-solid fa-xmark"></i></button>
+    <button onclick="saveImg()" title="حفظ الصورة" aria-label="حفظ الصورة"><i class="fa-solid fa-download"></i></button>
+    <button onclick="zoom(.3)" title="تكبير" aria-label="تكبير"><i class="fa-solid fa-plus"></i></button>
+    <button onclick="zoom(-.3)" title="تصغير" aria-label="تصغير"><i class="fa-solid fa-minus"></i></button>
+    <button onclick="resetZ()" title="إعادة" aria-label="إعادة"><i class="fa-solid fa-rotate-left"></i></button>
+    <button onclick="closeLb()" title="إغلاق" aria-label="إغلاق"><i class="fa-solid fa-xmark"></i></button>
   </div>
   <button type="button" class="lbsave" onclick="saveImg()"><i class="fa-solid fa-download"></i> حفظ الصورة في المعرض</button>
-  <img id="lbImg">
+  <img id="lbImg" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
 </div>
 
 <div id="tour" class="hidden bottom"><div class="tc">
@@ -354,7 +355,7 @@ OneSignalDeferred.push(async function(OneSignal){
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<script src="/js/app.js?v=15"></script>
-<script src="/js/motion.js?v=15"></script>
+<script src="/js/app.js?v=16"></script>
+<script src="/js/motion.js?v=16"></script>
 </body>
 </html>

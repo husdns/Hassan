@@ -19,9 +19,16 @@
 
 1. `index.html` (روابط `app.css` و`app.js` و`motion.js`)
 2. `OneSignalSDKWorker.js` في قائمة `CORE`
-3. `VER` في `OneSignalSDKWorker.js` (مثلاً `furat-v16`)
+3. `VER` في `OneSignalSDKWorker.js` (الحالي `furat-v16`، التالي `furat-v17`)
 
 ## إعدادات Cloudflare المطلوبة
 
 - `ONESIGNAL_REST_KEY`: مفتاح REST من OneSignal (يدعم الصيغة الجديدة `os_v2_...` والقديمة)
 - `BUCKET`: ربط R2 لرفع الصور والفيديو والملفات
+
+## فحوص الجودة قبل النشر
+
+```bash
+python3 .agents/skills/arabic-rtl/scripts/rtl_audit.py index.html css/app.css js/app.js js/motion.js
+.agents/skills/impeccable/scripts/impeccable detect --json index.html css/app.css js/app.js js/motion.js
+```

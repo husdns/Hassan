@@ -28,6 +28,8 @@ function markSeen(k,id){
 }
 const loading=k=>!live[k]&&Date.now()-bootTs<15000;
 const SKEL=(n=3)=>Array.from({length:n},(_,i)=>`<div class="item skel" aria-hidden="true" style="animation-delay:${i*.08}s"><div class="who"><i class="sk c"></i><div style="flex:1"><i class="sk l w40" style="margin-top:.2rem"></i><i class="sk l w25" style="margin-bottom:.2rem"></i></div></div><i class="sk l"></i><i class="sk l w80"></i>${i%2?'':'<i class="sk img"></i>'}</div>`).join('');
+const EMPTY=(ic,t,s)=>`<div class="empty"><div class="empty-ic" aria-hidden="true"><i class="fa-solid ${ic}"></i></div><b>${t}</b>${s?`<small>${s}</small>`:''}</div>`;
+const ERRST=what=>`<div class="empty err" role="alert"><div class="empty-ic" aria-hidden="true"><i class="fa-solid fa-wifi"></i></div><b>تعذّر تحميل ${what}</b><small>تحقق من اتصالك بالإنترنت ثم أعد المحاولة. لن يضيع شيء من بياناتك.</small><button type="button" class="bp" onclick="location.reload()"><i class="fa-solid fa-rotate-left"></i> إعادة المحاولة</button></div>`;
 const arN=(n,s,d,f,m)=>n===1?s:n===2?d:n<=10?n+' '+f:n+' '+m;
 function unreadCounts(){
   if(me) return null;
@@ -85,7 +87,12 @@ function pickClass(c){
 }
 
 const RM = () => { try{ return matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(_){ return false; } };
-const show = id => { const e=$(id); if(!e) return; clearTimeout(e._ht); e.classList.remove('closing','hidden'); };
+const show = id => {
+  const e=$(id); if(!e) return; clearTimeout(e._ht); e.classList.remove('closing','hidden');
+  const mb=e.classList.contains('modal')&&e.querySelector('.mb');
+  if(mb){ mb.setAttribute('role','dialog'); mb.setAttribute('aria-modal','true'); mb.tabIndex=-1; e._ret=document.activeElement;
+    requestAnimationFrame(()=>{ try{ mb.focus({preventScroll:true}); }catch(_){} }); } /* التركيز على النافذة نفسها لا على حقل، حتى لا تنبثق لوحة المفاتيح */
+};
 /* النوافذ المنبثقة تخرج بحركة قصيرة قبل الإخفاء */
 const hide = id => {
   const e=$(id); if(!e) return;
@@ -93,6 +100,7 @@ const hide = id => {
     clearTimeout(e._ht); e.classList.add('closing');
     e._ht=setTimeout(()=>{ e.classList.add('hidden'); e.classList.remove('closing'); },200);
   } else e.classList.add('hidden');
+  const r=e._ret; if(r&&r.focus&&document.contains(r)&&r.offsetParent!==null){ try{ r.focus({preventScroll:true}); }catch(_){} } e._ret=null;
 };
 let tt;
 /* ===== اهتزاز خفيف (أندرويد) ===== */
@@ -159,7 +167,7 @@ function netUI(){
   const off=!navigator.onLine || (connected===false && Date.now()-bootTs>6000);
   let t='';
   if(off) t='📴 أنت بدون إنترنت — تُعرض آخر البيانات المحفوظة'+(pending?` • ⏳ ${pending} بانتظار النشر`:'');
-  else if(pending) t=`⏳ جارٍ إرسال ${pending} منشور محفوظ على جهازك...`;
+  else if(pending) t=`⏳ جارٍ إرسال ${pending} منشور محفوظ على جهازك…`;
   const b=$('netBar'); b.textContent=t; b.classList.toggle('hidden',!t); b.style.background=off?'#B45309':'#1E3E62';
 }
 async function refreshPending(){ try{ pending=(await idb.all('outbox')).length; }catch(_){ pending=0; } netUI(); }
@@ -204,7 +212,14 @@ const readFile = f => new Promise((res,rej)=>{ const r=new FileReader(); r.onloa
 
 /* ===== قاعدة البيانات (كل قسم في مسار مستقل) ===== */
 const toArr = s => Object.entries(s.val()||{}).map(([id,o])=>({...o,id}));
-function dbErr(e){ console.error(e); alert('⚠️ تعذّر الاتصال بقاعدة البيانات: '+e.message+'\nتأكد أن Rules في Firebase Realtime Database تسمح بالقراءة والكتابة.'); }
+let dbErrAt=0;
+function dbErr(e){
+  console.error(e);
+  if(Date.now()-dbErrAt<10000) return; dbErrAt=Date.now();
+  const msg='تعذّر الاتصال بقاعدة البيانات: '+e.message;
+  if(typeof luxNotify==='function') luxNotify('⚠️ تعذّر الاتصال بقاعدة البيانات','تحقق من الإنترنت. إن استمرت المشكلة فراجع قواعد Firebase Realtime Database.',{icon:'fa-triangle-exclamation',kicker:'الاتصال',dur:9000});
+  else alert('⚠️ '+msg+'\nتأكد أن Rules في Firebase Realtime Database تسمح بالقراءة والكتابة.');
+}
 
 let seeding=false;
 async function seedUsers(){
@@ -432,7 +447,7 @@ function renderPinStrip(){
   wrap.classList.toggle('hidden',!p.length); if(!p.length){ box.innerHTML=''; return; }
   $('pinCnt').textContent=p.length;
   box.innerHTML=p.map(n=>{ const img=(n.images||[])[0], cls=(n.classType&&n.classType!=='الكل')?'🎓 '+esc(n.classType):'📣 للجميع';
-    return `<div class="pcard${img?' hasimg':''}" data-id="${n.id}">${img?(img.length<400?`<img class="pimg" src="${esc(img)}" alt="" loading="lazy" decoding="async">`:`<img class="pimg lz" data-lk="news" data-lid="${n.id}" data-ln="0" alt="" decoding="async">`):''}<span class="ptag">📌 مهم · ${cls}</span><div class="ptxt">${esc(n.content||'')}</div><div class="pmeta"><span>${esc(n.pname||'الإدارة')}</span><span>${new Date(n.ts).toLocaleDateString('ar-IQ')}</span></div></div>`; }).join('');
+    return `<div class="pcard${img?' hasimg':''}" data-id="${n.id}">${img?(img.length<400?`<img class="pimg" src="${esc(img)}" alt="" loading="lazy" decoding="async">`:`<img class="pimg lz" data-lk="news" data-lid="${n.id}" data-ln="0" alt="" decoding="async">`):''}<span class="ptag">📌 مهم · ${cls}</span><div class="ptxt">${esc(n.content||'')}</div><div class="pmeta"><span>${esc(n.pname||'الإدارة')}</span><span>${new Date(n.ts).toLocaleDateString('ar-IQ-u-nu-latn')}</span></div></div>`; }).join('');
   $('pinDots').innerHTML=p.length>1?p.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join(''):'';
   box.scrollLeft=0; lazyImgs(box);
 }
@@ -452,7 +467,7 @@ function renderNews(){
   let l=news.filter(n=>(n.pinned||Date.now()-n.ts<=OLD)&&newsVisible(n));
   if(q) l=l.filter(n=>String(n.content||'').toLowerCase().includes(q)||String(n.pname||'').toLowerCase().includes(q));
   l=[...l].sort((x,y)=>(y.pinned?1:0)-(x.pinned?1:0)||y.ts-x.ts);
-  if(!l.length){ f._h=null; f.innerHTML='<p style="text-align:center;color:var(--mut);padding:1rem">'+(q?'لا توجد نتائج للبحث.':'لا توجد أخبار حالياً.')+'</p>'; return; }
+  if(!l.length){ f._h=null; f.innerHTML=(!live.news&&!q&&!loading('news'))?ERRST('الأخبار'):(q?EMPTY('fa-magnifying-glass','لا توجد نتائج','جرّب كلمات أخرى في البحث.'):EMPTY('fa-newspaper','لا توجد أخبار حالياً','عند نشر خبر جديد سيظهر هنا فوراً.')); return; }
   const html = l.map((n,i)=>`
     <div class="item${n.pinned?' pinned':''}" data-vk="news" data-vid="${n.id}" style="animation-delay:${Math.min(i,8)*.07}s">
       ${newTag('news',n.id)}
@@ -461,7 +476,7 @@ function renderNews(){
       ${isAdmin()?`<button class="pinb" data-id="${n.id}" data-p="${n.pinned?1:0}">${n.pinned?'إلغاء التثبيت':'📌 تثبيت'}</button>`:''}
       ${n.pinned?'<div class="pinbadge">📌 خبر مثبّت</div>':''}
       <div class="pinbadge" style="background:${(n.classType&&n.classType!=='الكل')?'var(--navy2)':'var(--gold)'};color:${(n.classType&&n.classType!=='الكل')?'#fff':'#0B192C'}">${(n.classType&&n.classType!=='الكل')?'🎓 '+esc(n.classType):'📣 للجميع'}</div>
-      <div class="who"><img src="${avatarOf(n.pid)}"><div><div style="font-weight:700;color:var(--navy);font-size:.9rem">${esc(n.pname||'الإدارة')}</div><div style="font-size:.72rem;color:var(--mut)">${new Date(n.ts).toLocaleDateString('ar-IQ')}</div></div></div>
+      <div class="who"><img alt="" src="${avatarOf(n.pid)}"><div><div style="font-weight:700;color:var(--navy);font-size:.9rem">${esc(n.pname||'الإدارة')}</div><div style="font-size:.78rem;color:var(--mut)">${new Date(n.ts).toLocaleDateString('ar-IQ-u-nu-latn')}</div></div></div>
       <p style="white-space:pre-line">${esc(n.content)}</p>${mediaHtml(n,'news')}${viewsBadge('news',n.id)}${n.edited?'<span class="vw">✏️ معدّل</span>':''}
     </div>`).join('');
   if(setHtml(f,html)) lazyImgs(f);
@@ -544,7 +559,7 @@ function renderLogs(){
   const b=$('logBox'); if(!b||!isAdmin()) return;
   const k=$('logKind').value, q=($('qLog').value||'').trim().toLowerCase();
   const l=logsAll.filter(x=>(!k||x.kind===k)&&(!q||[x.name,x.detail,x.act].some(v=>String(v||'').toLowerCase().includes(q)))).slice(0,150);
-  b.innerHTML=l.length?l.map(x=>`<div class="logrow"><b>${esc(x.name)}</b><span class="la" style="background:${ACOL[x.act]||'#1E3E62'}">${esc(x.act)}</span>${esc(KLBL[x.kind]||x.kind)}${x.detail?`<div>${esc(x.detail)}</div>`:''}<small>${new Date(x.ts).toLocaleString('ar-IQ')}</small></div>`).join(''):'<p style="text-align:center;color:var(--mut);padding:1rem">لا توجد سجلات.</p>';
+  b.innerHTML=l.length?l.map(x=>`<div class="logrow"><b>${esc(x.name)}</b><span class="la" style="background:${ACOL[x.act]||'#1E3E62'}">${esc(x.act)}</span>${esc(KLBL[x.kind]||x.kind)}${x.detail?`<div>${esc(x.detail)}</div>`:''}<small>${new Date(x.ts).toLocaleString('ar-IQ-u-nu-latn')}</small></div>`).join(''):'<p style="text-align:center;color:var(--mut);padding:1rem">لا توجد سجلات.</p>';
 }
 
 /* ===== الحضور والإحصائيات (الجهاز = طالب، ولا يُحتسب جهاز الكادر) ===== */
@@ -573,7 +588,7 @@ function renderStats(){
     const c=n.classType||'الكل', targets=dv.filter(d=>c==='الكل'||d.cls===c), seen=(views.news&&views.news[n.id])||{}, un=targets.filter(d=>!seen[d.id]).length, ok=targets.length-un, pc=targets.length?Math.round(ok/targets.length*100):0;
     return `<div style="margin-bottom:.7rem"><div class="stl" style="border:0"><span>${esc(String(n.content||'').slice(0,50))}… <small>(${c==='الكل'?'للجميع':esc(c)})</small></span><b>${ok}/${targets.length}</b></div><div class="stbar"><i style="width:${pc}%"></i></div><small style="color:var(--mut)">لم يطّلع: ${un} جهاز</small></div>`;
   }).join(''):'<div style="color:var(--mut);font-size:.85rem">ثبّت خبراً من قائمة الأخبار ليظهر هنا.</div>';
-  h+='<div style="font-size:.72rem;color:var(--mut);margin-top:.7rem">الأرقام تقريبية: كل جهاز يُحتسب طالباً واحداً، ومن لم يفتح التطبيق بعد لا يظهر.</div>';
+  h+='<div style="font-size:.78rem;color:var(--mut);margin-top:.7rem">الأرقام تقريبية: كل جهاز يُحتسب طالباً واحداً، ومن لم يفتح التطبيق بعد لا يظهر.</div>';
   b.innerHTML=h;
 }
 
@@ -650,7 +665,7 @@ function deleteFiles(keys){
 
 async function publish(kind, data, pk, vid, btn, label, pushInfo){
   if(!me) return;
-  btn.disabled=true;
+  btn.disabled=true; btn.classList.add('busy');
   try{
     const v=vid.files[0];
     if(v && v.size>VMAX){ alert('الفيديو أكبر من 90MB'); return false; }
@@ -663,10 +678,10 @@ async function publish(kind, data, pk, vid, btn, label, pushInfo){
     const r=await submitPost(kind,o,pushInfo);
     PICS[pk]=[]; renderPics(pk); vid.value=''; PDFS[pk]=null; renderPdf(pk); vrClear(pk);
     logAct('نشر',kind,(data.content||data.subject||'')+(data.classType&&data.classType!=='الكل'?' • '+data.classType:' • للجميع')+(o.pdf?' [PDF]':'')+(o.audio?' [صوت]':''));
-    if(r==='ok'){ buzz('ok'); toast('تم النشر بنجاح! '+label); } else buzz('tick');
+    if(r==='ok'){ buzz('ok'); toast('✅ تم النشر بنجاح '+label); } else buzz('tick');
     return true;
   }catch(err){ alert('فشل النشر: '+err.message); return false; }
-  finally{ btn.disabled=false; }
+  finally{ btn.disabled=false; btn.classList.remove('busy'); }
 }
 async function pubNews(e,mode){
   const content=$('nText').value.trim();
@@ -686,13 +701,13 @@ function renderHw(){
   schedBadges(); if(!hws.length&&loading('hws')){ f.innerHTML=SKEL(3); f._h=null; return; }
   let l=hws.filter(h=>h.classType===c);
   if(q) l=l.filter(h=>[h.subject,h.details,h.pname].some(v=>String(v||'').toLowerCase().includes(q)));
-  if(!l.length){ f._h=null; f.innerHTML='<p style="text-align:center;color:var(--mut);padding:1rem">'+(q?'لا توجد نتائج للبحث.':'لا توجد واجبات لهذه الشعبة.')+'</p>'; return; }
+  if(!l.length){ f._h=null; f.innerHTML=(!live.hws&&!q&&!loading('hws'))?ERRST('الواجبات'):(q?EMPTY('fa-magnifying-glass','لا توجد نتائج','جرّب كلمات أخرى في البحث.'):EMPTY('fa-book-open','لا توجد واجبات لهذه الشعبة','ستظهر الواجبات هنا عندما ينشرها المدرسون.')); return; }
   const html = l.map((h,i)=>`
     <div class="item hw" data-vk="homeworks" data-vid="${h.id}" style="animation-delay:${Math.min(i,8)*.07}s">
       ${newTag('homeworks',h.id)}
       ${canDel(h)?`<button class="del" data-t="homeworks" data-id="${h.id}"><i class="fa-solid fa-trash"></i> حذف</button>`:''}
       ${canDel(h)?`<button class="edb" data-t="homeworks" data-id="${h.id}">✏️ تعديل</button>`:''}
-      <div class="who"><img src="${avatarOf(h.pid)}"><div><div style="font-weight:700;color:var(--navy);font-size:.88rem">مادة ${esc(h.subject)} - ${esc(h.pname||'المدرس')}</div><div style="font-size:.72rem;color:var(--mut)">شعبة: ${esc(h.classType)}</div></div></div>
+      <div class="who"><img alt="" src="${avatarOf(h.pid)}"><div><div style="font-weight:700;color:var(--navy);font-size:.88rem">مادة ${esc(h.subject)} - ${esc(h.pname||'المدرس')}</div><div style="font-size:.78rem;color:var(--mut)">شعبة: ${esc(h.classType)}</div></div></div>
       <p style="white-space:pre-line;margin-bottom:.4rem">${esc(h.details)}</p>${mediaHtml(h,'homeworks')}
       <span style="font-size:.75rem;color:var(--red);display:block;margin-top:.5rem"><i class="fa-regular fa-clock"></i> يُحذف تلقائياً بعد شهرين</span>${viewsBadge('homeworks',h.id)}${h.edited?'<span class="vw">✏️ معدّل</span>':''}
     </div>`).join('');
@@ -729,7 +744,7 @@ function renderStaff(){
   const b=$('staffBody'); if(!b||!isAdmin()){ if(b) b.innerHTML=''; return; }
   const T={manager:'مدير 🌟',vice:'معاون 🛡️',teacher:'مدرس 📚'};
   b.innerHTML = users.map(s=>`<tr>
-    <td><img src="${s.avatar||PH}" style="width:34px;height:34px;border-radius:50%;object-fit:cover"></td>
+    <td><img alt="" src="${s.avatar||PH}" style="width:34px;height:34px;border-radius:50%;object-fit:cover"></td>
     <td><b>${esc(s.name)}</b></td>
     <td><span style="background:var(--navy2);color:#fff;padding:.2rem .5rem;border-radius:12px;font-size:.75rem">${T[s.role]||'مدرس 📚'}</span></td>
     <td>${esc(s.username)}</td>
@@ -805,7 +820,7 @@ function nfUpdate(){
   else if(Notification.permission==='granted'){ let on=true; try{ if(NF.os) on=!!NF.os.User.PushSubscription.optedIn; }catch(_){} st=on?'on':'off'; }
   NF.st=st;
   const M={on:['nb-on','fa-bell','الإشعارات مفعّلة — اضغط للإيقاف'],off:['nb-off','fa-bell-slash','الإشعارات متوقفة — اضغط للتفعيل'],default:['nb-warn','fa-bell','فعّل الإشعارات لتصلك أخبار صفك'],denied:['nb-bad','fa-bell-slash','الإشعارات محظورة من المتصفح'],unsupported:['nb-off','fa-bell-slash','المتصفح لا يدعم الإشعارات']}[st];
-  b.className='lbtn '+M[0]; b.title=M[2]; b.innerHTML='<i class="fa-solid '+M[1]+'"></i>';
+  b.className='lbtn ic '+M[0]; b.title=M[2]; b.setAttribute('aria-label',M[2]); b.innerHTML='<i class="fa-solid '+M[1]+'"></i>';
 }
 const inApp=()=>{ try{ return matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: minimal-ui)').matches||document.referrer.startsWith('android-app://')||navigator.standalone===true; }catch(_){ return false; } };
 const nfAndroid=()=>/Android/i.test(navigator.userAgent);
@@ -899,7 +914,7 @@ function renderSched(){
   $('sEditBtn').classList.toggle('hidden',!isAdmin()); $('sSaveBtn').classList.toggle('hidden',!ed);
   $('sEditBtn').textContent=ed?'✖ إلغاء التعديل':'✏️ تعديل الجدول';
   let last=-1; PER.forEach((_,p)=>DAYS.forEach((_,j)=>{ if(d[j+'_'+p]) last=p; }));
-  if(!ed && last<0){ box.innerHTML='<p style="text-align:center;color:var(--mut);padding:1rem">لم يُنشر جدول هذه الشعبة بعد.</p>'; return; }
+  if(!ed && last<0){ box.innerHTML=EMPTY('fa-calendar-week','لم يُنشر جدول هذه الشعبة بعد','سيظهر هنا بمجرد نشره من الإدارة.'); return; }
   const rows=ed?PER.length:last+1;
   box.innerHTML='<table><thead><tr><th>الحصة</th>'+DAYS.map((x,j)=>`<th class="${j===today?'today':''}">${x}</th>`).join('')+'</tr></thead><tbody>'+
     PER.slice(0,rows).map((n,p)=>`<tr class="srow" style="animation-delay:${p*.06}s"><td><b>${n}</b></td>`+DAYS.map((x,j)=>{
@@ -922,13 +937,13 @@ function renderGrades(){
   const f=$('grFeed'); if(!f) return;
   if(!grades.length&&loading('grades')){ f.innerHTML=SKEL(3); f._h=null; return; }
   const c=$('gFilter').value||CLASSES[0], l=grades.filter(g=>g.classType===c&&Date.now()-g.ts<=OLD);
-  if(!l.length){ f._h=null; f.innerHTML='<p style="text-align:center;color:var(--mut);padding:1rem">لا توجد درجات منشورة لهذا الصف.</p>'; return; }
+  if(!l.length){ f._h=null; f.innerHTML=(!live.grades&&!loading('grades'))?ERRST('الدرجات'):EMPTY('fa-clipboard-list','لا توجد درجات منشورة لهذا الصف','ستظهر هنا درجات الامتحانات عند نشرها.'); return; }
   const html=l.map((g,i)=>`
     <div class="item gr" data-vk="grades" data-vid="${g.id}" style="animation-delay:${Math.min(i,8)*.07}s">
       ${newTag('grades',g.id)}
       ${canDel(g)?`<button class="del" data-t="grades" data-id="${g.id}"><i class="fa-solid fa-trash"></i> حذف</button>`:''}
       ${canDel(g)?`<button class="edb" data-t="grades" data-id="${g.id}">✏️ تعديل</button>`:''}
-      <div class="who"><img src="${avatarOf(g.pid)}"><div><div style="font-weight:700;color:var(--navy);font-size:.9rem">مادة ${esc(g.subject)}${g.title?' — '+esc(g.title):''}</div><div style="font-size:.72rem;color:var(--mut)">${esc(g.classType)} • ${esc(g.pname||'المدرس')} • ${new Date(g.ts).toLocaleDateString('ar-IQ')}</div></div></div>
+      <div class="who"><img alt="" src="${avatarOf(g.pid)}"><div><div style="font-weight:700;color:var(--navy);font-size:.9rem">مادة ${esc(g.subject)}${g.title?' — '+esc(g.title):''}</div><div style="font-size:.78rem;color:var(--mut)">${esc(g.classType)} • ${esc(g.pname||'المدرس')} • ${new Date(g.ts).toLocaleDateString('ar-IQ-u-nu-latn')}</div></div></div>
       ${g.note?`<p style="white-space:pre-line">${esc(g.note)}</p>`:''}${mediaHtml(g,'grades')}${viewsBadge('grades',g.id)}${g.edited?'<span class="vw">✏️ معدّل</span>':''}
     </div>`).join('');
   if(setHtml(f,html)) lazyImgs(f);
@@ -950,16 +965,16 @@ async function pubGrade(e){
   e.preventDefault(); if(!me) return;
   if(!gImgs.length) return alert('📷 التقط صورة الدرجات أو اخترها من المعرض أولاً');
   const classType=$('gClass').value, subject=$('gSubj').value.trim(), title=$('gTitle').value.trim(), note=$('gNote').value.trim(), btn=$('gBtn');
-  btn.disabled=true;
+  btn.disabled=true; btn.classList.add('busy');
   try{
     const o={classType,subject,title,note,images:gImgs,ts:Date.now(),pid:me.id,pname:me.name};
     const au=await vrUpload('g',btn); if(au) o.audio=au;
     const r=await submitPost('grades',o,['📝 درجات جديدة - '+classType,'مادة '+subject+(title?' • '+title:''),classType]);
     gImgs=[]; renderThumbs(); vrClear('g'); $('gSubj').value=''; $('gTitle').value=''; $('gNote').value=''; $('gFilter').value=classType; renderGrades();
     logAct('نشر','grades',subject+(title?' • '+title:'')+' • '+classType);
-    if(r==='ok'){ buzz('ok'); toast('تم نشر الدرجات 📝'); } else buzz('tick');
+    if(r==='ok'){ buzz('ok'); toast('✅ تم نشر الدرجات 📝'); } else buzz('tick');
   }catch(err){ alert('فشل النشر: '+err.message); }
-  finally{ btn.disabled=false; }
+  finally{ btn.disabled=false; btn.classList.remove('busy'); }
 }
 
 /* ===== تثبيت الصفحة: لا تكبير ولا تصغير إلا داخل عارض الصور ===== */
@@ -1012,7 +1027,7 @@ function setTheme(t){
   document.documentElement.setAttribute('data-theme',t);
   try{ localStorage.setItem('furat_theme',t); }catch(_){}
   const i=$('themeBtn').firstElementChild; i.className='fa-solid '+(t==='dark'?'fa-sun':'fa-moon');
-  i.style.animation='none'; void i.offsetWidth; i.style.animation='spin .6s';
+  i.style.animation='none'; void i.offsetWidth; i.style.animation='icon-swap .3s cubic-bezier(.2,0,0,1)';
   document.querySelector('meta[name=theme-color]').content=t==='dark'?'#0A1220':'#0B192C';
 }
 const toggleTheme=()=>buzz('tick')||setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');
@@ -1174,7 +1189,7 @@ function renderDQ(){
   if(key===dqDay) return; dqDay=key;
   const i=Math.floor(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5)%DQ.length, q=DQ[i];
   const ic={'آية':'fa-book-quran','حديث':'fa-scroll','حكمة':'fa-lightbulb'}[q[0]];
-  let dt=''; try{ dt=n.toLocaleDateString('ar-IQ',{weekday:'long',day:'numeric',month:'long'}); }catch(_){}
+  let dt=''; try{ dt=n.toLocaleDateString('ar-IQ-u-nu-latn',{weekday:'long',day:'numeric',month:'long'}); }catch(_){}
   e.innerHTML='<div class="dq-ic"><i class="fa-solid '+ic+'"></i></div><div class="dq-b"><div class="dq-k"><b>'+q[0]+' اليوم</b><span>'+esc(dt)+'</span></div><div class="dq-t">'+esc(q[1])+'</div>'+(q[2]?'<div class="dq-s">'+esc(q[2])+'</div>':'')+'</div>';
 }
 renderDQ(); setInterval(renderDQ,60000); document.addEventListener('visibilitychange',renderDQ);
@@ -1186,7 +1201,7 @@ const SCHOOL='إعدادية الفرات للبنين', LIBS={
   xl:'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'}, _lp={};
 const loadLib=u=>_lp[u]||(_lp[u]=new Promise((ok,no)=>{ const t=document.createElement('script'); t.src=u; t.onload=ok; t.onerror=()=>{ delete _lp[u]; no(new Error('تعذّر تحميل أداة التصدير، تأكد من الاتصال بالإنترنت')); }; document.head.appendChild(t); }));
 const fname=n=>(n+' - '+SCHOOL).replace(/[\\/:*?"<>|]/g,'-');
-const xDate=()=>new Date().toLocaleDateString('ar-IQ',{year:'numeric',month:'long',day:'numeric'});
+const xDate=()=>new Date().toLocaleDateString('ar-IQ-u-nu-latn',{year:'numeric',month:'long',day:'numeric'});
 const XLOGO='<svg viewBox="0 0 200 200"><path d="M100 30L130 85 100 100 70 85Z" fill="#D4AF37"/><path d="M70 105L100 120 130 105 150 135 100 160 50 135Z" fill="#F3E5AB"/><path d="M40 168H160V174H40Z" fill="#F3E5AB"/></svg>';
 function sheetHtml(title,sub,head,rows,wide){
   return '<div class="xh">'+XLOGO+'<div><h1>'+SCHOOL+'</h1><p>النظام التعليمي والإداري</p></div></div>'+
@@ -1218,7 +1233,7 @@ async function saveXlsx(title,sub,head,rows,name,widths){
   XLSX.writeFile(wb,fname(name)+'.xlsx');
 }
 async function runExport(btn,fn){
-  const old=btn.innerHTML; btn.disabled=true; btn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> جارٍ التجهيز...';
+  const old=btn.innerHTML; btn.disabled=true; btn.innerHTML='<span class="ld" aria-hidden="true"><b></b><b></b><b></b></span> جارٍ التجهيز…';
   try{ await fn(); toast('تم التصدير ✅'); }catch(e){ console.error(e); toast('⚠️ '+(e.message||'فشل التصدير')); }
   finally{ btn.disabled=false; btn.innerHTML=old; }
 }
@@ -1232,6 +1247,6 @@ function exportGrades(kind,btn){
   const c=$('gFilter').value||CLASSES[0], l=grades.filter(g=>g.classType===c&&Date.now()-g.ts<=OLD);
   if(!l.length) return toast('لا توجد درجات منشورة لهذا الصف لتصديرها');
   const head=['#','المادة','عنوان الامتحان','المدرس','التاريخ','عدد الأوراق','ملاحظة'], title='سجل درجات الامتحانات', sub='الصف: '+c,
-    rows=l.map((g,i)=>[String(i+1),g.subject||'',g.title||'—',g.pname||'المدرس',new Date(g.ts).toLocaleDateString('ar-IQ'),String((g.images||[]).length||''),g.note||'—']);
+    rows=l.map((g,i)=>[String(i+1),g.subject||'',g.title||'—',g.pname||'المدرس',new Date(g.ts).toLocaleDateString('ar-IQ-u-nu-latn'),String((g.images||[]).length||''),g.note||'—']);
   runExport(btn,()=>kind==='pdf'?savePdf(sheetHtml(title,sub,head,rows),false,title+' '+c):saveXlsx(title,sub,head,rows,title+' '+c,[5,18,24,18,14,12,40]));
 }

@@ -10,7 +10,8 @@ function luxInd(){
   if(!ind){ ind=document.createElement('i'); ind.className='nav-ind'; nav.appendChild(ind); nav.classList.add('has-ind'); }
   const on=nav.querySelector('.ni.on');
   if(!on||on.offsetParent===null){ ind.style.opacity='0'; return; }
-  ind.style.opacity='1'; ind.style.width=on.offsetWidth+'px'; ind.style.transform='translateX('+on.offsetLeft+'px)';
+  /* يعمل أفقياً (شريط سفلي) وعمودياً (شريط جانبي على الشاشات الكبيرة) */
+  ind.style.opacity='1'; ind.style.width=on.offsetWidth+'px'; ind.style.height=on.offsetHeight+'px'; ind.style.transform='translate('+on.offsetLeft+'px,'+on.offsetTop+'px)';
 }
 {
   const _tab0=tab;
@@ -110,3 +111,36 @@ try{
   addEventListener('scroll',()=>{ if(!tk){ tk=true; requestAnimationFrame(upd); } },{passive:true});
   upd();
 }
+
+/* الرابط يعكس التبويب الحالي (#hw ...) فيبقى بعد التحديث ويمكن مشاركته */
+{
+  const MAP={news:'tabNews',hw:'tabHw',grades:'tabGrades',sched:'tabSched',staff:'tabStaff'}, REV={};
+  Object.keys(MAP).forEach(k=>{ REV[MAP[k]]=k; });
+  const _t1=tab;
+  tab=function(id,btn){ _t1(id,btn); try{ history.replaceState(null,'','#'+(REV[id]||'news')); }catch(_){} };
+  const fromHash=()=>{ const id=MAP[location.hash.slice(1)]; if(id&&id!=='tabStaff'&&id!==curTab&&$(id)) tab(id); };
+  addEventListener('hashchange',fromHash); setTimeout(fromHash,0);
+}
+
+/* أيقونات الزخرفة مخفية عن قارئات الشاشة (تُطبَّق أيضاً على كل ما يُرسم لاحقاً) */
+{
+  const mark=()=>document.querySelectorAll('i[class*="fa-"]:not([aria-hidden])').forEach(i=>i.setAttribute('aria-hidden','true'));
+  mark(); let q=0;
+  new MutationObserver(()=>{ if(!q) q=requestAnimationFrame(()=>{ q=0; mark(); }); }).observe(document.body,{childList:true,subtree:true});
+}
+
+/* لوحة المفاتيح: Esc يغلق النافذة العلوية، وTab يدور داخلها */
+document.addEventListener('keydown',e=>{
+  const open=[...document.querySelectorAll('.modal:not(.hidden):not(.closing)')], m=open[open.length-1];
+  if(e.key==='Escape'){
+    const lb=$('lb'); if(lb&&!lb.classList.contains('hidden')){ closeLb(); return; }
+    if(m){ if(m.id==='classM'&&$('classX')&&$('classX').classList.contains('hidden')) return; hide(m.id); return; }
+    if(TOUR&&TOUR.on) tourEnd();
+  } else if(e.key==='Tab'&&m){
+    const f=[...m.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]):not([type=hidden]):not([type=file]),select,textarea')].filter(x=>x.offsetParent!==null);
+    if(!f.length) return;
+    const a=f[0], z=f[f.length-1], cur=document.activeElement, box=m.querySelector('.mb');
+    if(e.shiftKey&&(cur===a||cur===box)){ e.preventDefault(); z.focus(); }
+    else if(!e.shiftKey&&cur===z){ e.preventDefault(); a.focus(); }
+  }
+});
