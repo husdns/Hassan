@@ -1,0 +1,642 @@
+{
+  "skills": {
+    "agent-browser": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "e24abc7a631250d49f24036ada4cd4bd8c44c313c92510b3ad7388416a66d405",
+      "skillPath": "skills/curated/agent-browser/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "agent-exploration": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "22bb460dcd76131ebc2c3756ab4496df0467c6b6e8bd308bdb8cfcb9fb1d685b",
+      "skillPath": "skills/mine/agent-exploration/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "ai-sdk": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "59cd2dc82c5458f2819992fc3d27204ed16edfc9170870c6f8f04c44bac17772",
+      "skillPath": "skills/curated/ai-sdk/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "alex-hormozi-pitch": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "0e6f8377a3ff1a914001ad29cb42b5163ee0daa64ef0684a3656ba8da8f787c7",
+      "skillPath": "skills/marketing/alex-hormozi-pitch/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "app-renderer-systems": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "f742e05eff7772e77f6ced9cc0f142f782c5b3576b04486cabe4969f8e8527ab",
+      "skillPath": "skills/mine/app-renderer-systems/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "architectural-analysis": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "99103ca1031ca6498b91767caa7442ab3b5006b49ed623f1754b0328883a7459",
+      "skillPath": "skills/mine/architectural-analysis/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "autoresearch": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "afe3f7682a5e13ec472213b24502ba4a90e0eb66f25e3ffdea56f5ee16fba0b6",
+      "skillPath": "skills/curated/autoresearch/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "brand-storytelling": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "6b5562a1644efca12146cd20912c50513bce193bbec9674bfcb90ef9aca8f4c9",
+      "skillPath": "skills/marketing/brand-storytelling/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "bubbletea": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "8f765494cf3578d22d59d3018d9609b960b4636a5d78f4e19ed85c70eaafbf81",
+      "skillPath": "skills/mine/bubbletea/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "centrifugo": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "ac48a065802730a0ca29a4a651eb28b00ebccbed491db36d99afa4a3aada5ea0",
+      "skillPath": "skills/curated/centrifugo/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "ci-speedup": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "c182b4e1cba46ffbbe8fae0c08931356a29d0e16d87c5ba4cce94281daa0b269",
+      "skillPath": "skills/mine/ci-speedup/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "content-research-writer": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "8a2dc5dd62822a23284d1ec3196ac04ec85ac3d59a4934394856b54f19e67282",
+      "skillPath": "skills/marketing/content-research-writer/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "context7": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "d625cbd73e05126e1da0804e539082e58d1dffee046291f0639a211fee6fe324",
+      "skillPath": "skills/curated/context7/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "copywriting": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "b948ac03ec661626b8fc198786ecf761a97e0dacf626cb90d3b5016e9e3baf2f",
+      "skillPath": "skills/marketing/copywriting/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "ddd-master": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "d8f4941bd5a4e6e3c14da803e51ef91e9945dde8a7da49b32696675ff77b58c8",
+      "skillPath": "skills/mine/ddd-master/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "deep-review": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "ef9585087c2ac0cf0cc2d9cd7d835732eea32a92f2602b1e288b819e54098c25",
+      "skillPath": "skills/mine/deep-review/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "deps-update": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "12074a2cda471bb29a7d0b70096cd752245d0692b13b24d1f9a0cd0d379175ee",
+      "skillPath": "skills/mine/deps-update/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "deslop": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "a0a6aaf86b070f7339913f8477dc87ae716071eb3b361cddc80e30a3edf28167",
+      "skillPath": "skills/mine/deslop/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "documentation-writer": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "b2de0a266264b7a994d9bf1b771d3b35ab3780d16ccd658ffceb2936d3df1db6",
+      "skillPath": "skills/curated/documentation-writer/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "drizzle-safe-migrations": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "17782b779fd0c61e5e67c4a89f7da5af00a7fd81940d66a10c385688c02273c7",
+      "skillPath": "skills/mine/drizzle-safe-migrations/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "effect-ts": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "3b5134222387b00c83b18bda932186c7afa4b2819c85fe2df798912ab489c433",
+      "skillPath": "skills/curated/effect-ts/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "electron-builder": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "dac59afe29cc630c0bb55ffcf92e4177728fb01c9de61c64fc2fb7095a362323",
+      "skillPath": "skills/curated/electron-builder/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "electron-dev": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "88bb64f4b8a01f2574993283970c13a67f07c089190e09d1aa4b67b9d7f624bd",
+      "skillPath": "skills/curated/electron-dev/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "electron-release": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "3dbd731c0aba8ccc1d587ffe32733ebf0c1d9bd8b50b11a494323b2cf55f2fb1",
+      "skillPath": "skills/curated/electron-release/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "es-toolkit": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "eaa549851b7e8c778e04dfbb265ae9f8a0aa28c98d7d973fdb226ccbe7c5ac4e",
+      "skillPath": "skills/curated/es-toolkit/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "fundraising": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "bb03cac8982ca978ea0166fa8740d9986f9b829cb9aca57390a040aac6000f53",
+      "skillPath": "skills/marketing/fundraising/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "git-rebase": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "34b40dd152023a588882664076e7404eed7e5080e97f3a15bc31b689e86b81e5",
+      "skillPath": "skills/mine/git-rebase/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "glassmorphism": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "f3fbacbc9f0951a320a12dd49f597fe585af834e7f2a67aefb5336fb6430744b",
+      "skillPath": "skills/mine/glassmorphism/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "golang-master": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "66e1e67aeff02b1c3effad321b165ba1734c4ececc63baa10fd99066d9b1babc",
+      "skillPath": "skills/mine/golang-master/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "google-ads": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "e902b75c2c299c2d345e1b4518a828b310a821cb5a01586622e7528074a40d94",
+      "skillPath": "skills/marketing/google-ads/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "herdr-orchestration": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "9e594ea6f7a9d0a780bcbaceecdd84254bbbc1ce138b8bac1ad4568d5e5d24f9",
+      "skillPath": "skills/mine/herdr-orchestration/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "hono": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "b9aa6ed86fce02216f2f43c4b5c651ba0055f0785a568d84fc446721fc832172",
+      "skillPath": "skills/curated/hono/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "hormozi-ad-factory": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "64ffc142f06adb571cb86f08c5506fb3919eebac8e91d6e7e1869fa5523170a8",
+      "skillPath": "skills/marketing/hormozi-ad-factory/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "humanizer": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "04cdabbcceaa7b5d4bd4b1ea02339013503d623b270b5b3b2e274837494d7134",
+      "skillPath": "skills/marketing/humanizer/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "inngest": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "e7fb61ad0de9c51860c4f4f2cafd70b6e69ce567152735274839e245385114d0",
+      "skillPath": "skills/curated/inngest/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "insta-master": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "21a20b3513e069de705a9f99ce41a7b8b032e99e5049631a972d0197321a72d2",
+      "skillPath": "skills/mine/insta-master/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "jev-engineering": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "2e8811dadd6c131b749e430655edad0817f6ad82a002950d2130f0f0b8ae4bd5",
+      "skillPath": "skills/mine/jev-engineering/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "kb-yt-channel": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "b760d98d3c6dae871ff73e288e5ac33219049995b8e8096ae7a47aa6e99a7670",
+      "skillPath": "skills/mine/kb-yt-channel/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "lesson-learned": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "58a63ecda867f44cfe27f5af7390caf127d54b676d7924692fb18c0312e133fa",
+      "skillPath": "skills/curated/lesson-learned/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "mermaid-diagrams": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "c425d7bc17756e5c0538e57286a008b18a45d0967401695c003692badf0cb37a",
+      "skillPath": "skills/curated/mermaid-diagrams/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "next-best-practices": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "9ea546a01ce0f1e93a6d3895b8f1d81177ec08257457d6a3848060b50b203191",
+      "skillPath": "skills/curated/next-best-practices/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "no-workarounds": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "913688ae38701ee725cf8371d55178c5c8b75df787202dfc4c394db619b7e731",
+      "skillPath": "skills/mine/no-workarounds/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "obsidian-bases": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "69a3105a2237f0d09a74ee197a64be3c3a07e401e4dcd7fd9ad499c574b58cf6",
+      "skillPath": "skills/curated/obsidian-bases/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "obsidian-cli": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "c50a6a32f35be2656fcae1b1ead19fd8ef228fcd89b852d4d8b9f9b93b975a1c",
+      "skillPath": "skills/curated/obsidian-cli/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "obsidian-markdown": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "c5c46fd4ab6321d2ccc3f680ee5372efd1d070749e6ddb8e571e0b0c2ac1ae16",
+      "skillPath": "skills/curated/obsidian-markdown/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "pr-delivery": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "f6d7256c025992774a6e82e2a769c54ef2b83e2fb8f60fbc3570f5da843d0d68",
+      "skillPath": "skills/mine/pr-delivery/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "product-demo": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "b48f7ff9dc2c63cf11435d5552a55c32a522f82d5be7de2fb1db8b1158356901",
+      "skillPath": "skills/mine/product-demo/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "professional-communication": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "79ff4ec0a0e1211d73e92082b0d3a29f750560ab423df3c201395630f8b2e592",
+      "skillPath": "skills/marketing/professional-communication/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "promo-video": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "20a2faa8eff5b876b0d92bdf9f070f6aa3aad6e3d883667c53c8ca73542fe2eb",
+      "skillPath": "skills/marketing/promo-video/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "proto-spec-ui": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "60c635dfcc4e700c59f26d87c35aad79adcd9820be3e959a98a995fe9f6b2313",
+      "skillPath": "skills/mine/proto-spec-ui/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "qa-execution": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "cc7c219ad2c78cda07e77e876045bb090e9e647b069f1212497140733152d902",
+      "skillPath": "skills/mine/qa-execution/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "qa-report": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "2b7cba1d16fef17f7b5328ced5d1e5845f561e875ba69728720b524e5b584694",
+      "skillPath": "skills/mine/qa-report/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "qmd": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "86d3bff71db9bc40929933ec38bb12f63c118c1dbbb40177cb7804fe19760049",
+      "skillPath": "skills/curated/qmd/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "react": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "459dfe1067178a1ea3906dc946e427d44581d5731319cb3514f0e74e871d7d59",
+      "skillPath": "skills/mine/react/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "refactoring-analysis": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "a7ab698defb60be0738d6b0a77a056b27862b518441267980cd028c30d378e1c",
+      "skillPath": "skills/mine/refactoring-analysis/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "requirements-clarity": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "7061c61cc747a3ac257d808c6e82f37e92caa1ef4b25fde310f286b1c4fc7626",
+      "skillPath": "skills/curated/requirements-clarity/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "rust-best-practices": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "341eb4ffcf678e31784e81f909831018ba903749376ac3d7372ba61dbbe9b6bc",
+      "skillPath": "skills/mine/rust-best-practices/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "sales-methodology-implementer": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "abcc04102f60bf70d64bcc811a98eaab4ca4956cd733ba3bbd467f31b634468b",
+      "skillPath": "skills/marketing/sales-methodology-implementer/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "sentry-cli": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "0c41e82bda847d39a05509f1a52261af51848e2e5a32b9939199fb3da1b9c076",
+      "skillPath": "skills/curated/sentry-cli/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "shadcn": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "6878eaf5a1b4e20aa14a2058d1d8d6eae75c813cfd5678fc1af69106be1fd5c3",
+      "skillPath": "skills/curated/shadcn/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "spec-peer-review": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "d8c4eea0844b7d431dbabcfb480ee62292be0b008626152ef80cc942c213c84a",
+      "skillPath": "skills/mine/spec-peer-review/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "startup-validator": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "2e284a33f306c3f12c8262294f07fa8fa7181625919c72d671125c26df799535",
+      "skillPath": "skills/marketing/startup-validator/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "storybook-stories": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "601e5587e55349a27aaceae7aa48f638ba5fa389215c20efb5855f783ed6b19e",
+      "skillPath": "skills/mine/storybook-stories/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "systematic-debugging": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "79ff0583175346e39431b0dc713b223edd1bd7a7ea2b6c8b78b2fb9a3fed6782",
+      "skillPath": "skills/curated/systematic-debugging/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "tailwindcss": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "d29a4861f3f47a309a0552562cc51cd07ed0eafac2a8e01b09e282af8af5ee64",
+      "skillPath": "skills/mine/tailwindcss/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "tanstack": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "87ec15056a12e1ee43a46a0d7a81400b1049c8fdeabde66b06dcb255eddc7dc1",
+      "skillPath": "skills/mine/tanstack/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "tauri-v2": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "313e4199a3e8e7117a68603843da393ea45c281f88aad5cbad0cad98732c1770",
+      "skillPath": "skills/curated/tauri-v2/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "tech-logos": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "31140dc867ddf0327275d84d69a2bddcd1a098581e179d72d7b6ba1a0bbd5415",
+      "skillPath": "skills/mine/tech-logos/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "testing-boss": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "5fe4a6ea3f25e89212bc804eaa3d99bb660f4e127d7666b1402af0d1dc6ddc4b",
+      "skillPath": "skills/mine/testing-boss/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "to-prompt": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "53420cdcf5acb30ad14018a72b4e9bcd8b3f62f03db807f8ae3f0f52dd1381f5",
+      "skillPath": "skills/mine/to-prompt/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "tui-design": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "7702f49b41e45560319cdb17d803e0127e6113333434b00f3238633e0ffa63a9",
+      "skillPath": "skills/curated/tui-design/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "tweetsmash-api": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "153bd2a34e9b827b4c55d568e3d6e9915b9fd4710b3071303d09605b162539c4",
+      "skillPath": "skills/mine/tweetsmash-api/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "typescript-advanced": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "a1063bc1385e9100be3dfa69ef7a38b3178c62d9f5172c58d59927cbb2aa04ee",
+      "skillPath": "skills/mine/typescript-advanced/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "ui-craft": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "ac50b682c6fb99ce04918dc60454c8882e6bdb95aabb66388485cffa01f710f5",
+      "skillPath": "skills/mine/ui-craft/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "vc-outreach": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "64b550c38e81ec86737df91a763858e210b87cad6f01094efa95f84b7d45d699",
+      "skillPath": "skills/mine/vc-outreach/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "vc-pitch-deck": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "4527a1941a5eac3236ccc5881e071e37534e549eeed3936ce3442d2d6909e5c1",
+      "skillPath": "skills/mine/vc-pitch-deck/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "vc-strategy": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "5b499a2ff7ddfc8495e5b4e6319d9e75c31a8638afcbd34adf566ed5fdc0f0ce",
+      "skillPath": "skills/mine/vc-strategy/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "vercel-composition-patterns": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "f711ed8b16162eaa712abbcdbbae6c926f86c57e60127735fecc3ad0dd85b3fa",
+      "skillPath": "skills/curated/vercel-composition-patterns/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "vercel-react-best-practices": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "7991ed4fbecdac23f47c1a40c243e00a212a9e7f3604db93959b3ae11dffe299",
+      "skillPath": "skills/curated/vercel-react-best-practices/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "verification-before-completion": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "09b0e3a4689c1c38a3b8fc6ef57a1d4165aa33c0013d546dbde9dd348941a319",
+      "skillPath": "skills/curated/verification-before-completion/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "vitest": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "bd95e41d66d76da9008893c9bc48c30f0a68f352cd2b00017767f5e4c129501d",
+      "skillPath": "skills/curated/vitest/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "writing-agents-md": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "4247ce119d993a15c4d49ae2bb99633c0810067147934b3efb51d4b5a5c41a89",
+      "skillPath": "skills/mine/writing-agents-md/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "writing-clearly-and-concisely": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "054d0502e8adb60b0b62c3b144bae30b27e9bcc3d4089b33404f10b5a9a27bb4",
+      "skillPath": "skills/marketing/writing-clearly-and-concisely/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "writing-skills": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "643be51e7cc3dc5a257f0a0512b55516744399a2a9ed8a5945cb94ac63efb615",
+      "skillPath": "skills/mine/writing-skills/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "writing-tech-post": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "3dec950dcc0c04ec3634fb03d8dea9b6f1225d8bacdbeca22c7dca6add21c8c0",
+      "skillPath": "skills/mine/writing-tech-post/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "xstate": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "03f1c00830fd17aa51b05adbac4f8cb9a6322b20ff77cefee94a2b83ca4566a2",
+      "skillPath": "skills/curated/xstate/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "xstate-store": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "98021c6519b78b4d2b086367aef031a914a63cd05504fbe372142080e8eed6b9",
+      "skillPath": "skills/mine/xstate-store/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "yc-apply": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "99c117a29a2ba71a9157b90194d90f9513cd6908a286a71f8dce2dac7c0333a6",
+      "skillPath": "skills/mine/yc-apply/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "yt-master": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "9805aa15d28297f8fa06417c0e6f5c505fff7d291dc2e0a4fc37537e8b48673b",
+      "skillPath": "skills/mine/yt-master/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "zod": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "0dda8a9c32affa99f4981924798d7399f0f5bd3ecc37910cfc4b05f260f442cd",
+      "skillPath": "skills/curated/zod/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "zustand": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "36518bcaf006f570df64dd70e2db38bca786b992dfeb474ebc648e083d353c3b",
+      "skillPath": "skills/curated/zustand/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
