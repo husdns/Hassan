@@ -1,0 +1,112 @@
+/* =====================================================================
+   إعدادية الفرات للبنين — طبقة الحركة
+   مؤشر التبويبات، انتقالات View Transitions، بطاقة الإشعار، القصاصات الذهبية،
+   الإضاءة التفاعلية، وتصغير الرأس. تعتمد على دوال app.js (tab, toast, esc, buzz).
+   ===================================================================== */
+/* مؤشر ذهبي ينزلق بين تبويبات الشريط السفلي */
+function luxInd(){
+  const nav=document.querySelector('.nav'); if(!nav) return;
+  let ind=nav.querySelector('.nav-ind');
+  if(!ind){ ind=document.createElement('i'); ind.className='nav-ind'; nav.appendChild(ind); nav.classList.add('has-ind'); }
+  const on=nav.querySelector('.ni.on');
+  if(!on||on.offsetParent===null){ ind.style.opacity='0'; return; }
+  ind.style.opacity='1'; ind.style.width=on.offsetWidth+'px'; ind.style.transform='translateX('+on.offsetLeft+'px)';
+}
+{
+  const _tab0=tab;
+  tab=function(id,btn){
+    const from=curTab, go=()=>{ _tab0(id,btn); luxInd(); };
+    if(!document.startViewTransition||RM()||id===from||!$(id)) return go();
+    const H=document.documentElement, dir=Math.sign(TAB_ORDER.indexOf(id)-TAB_ORDER.indexOf(from));
+    H.style.setProperty('--vtdx',(-dir*40)+'px'); H.classList.add('vt-tab');
+    const vt=document.startViewTransition(()=>{ go(); $(id).style.animation='none'; });
+    vt.finished.finally(()=>H.classList.remove('vt-tab'));
+  };
+}
+addEventListener('resize',()=>luxInd());
+try{ new MutationObserver(()=>luxInd()).observe(document.querySelector('.nav'),{subtree:true,attributes:true,attributeFilter:['class']}); }catch(_){}
+requestAnimationFrame(luxInd); setTimeout(luxInd,600);
+
+/* تبديل الوضع الليلي بموجة دائرية تنطلق من الزر */
+function luxTheme(){
+  const b=$('themeBtn');
+  if(!document.startViewTransition||RM()||!b) return toggleTheme();
+  const r=b.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2, R=Math.hypot(Math.max(cx,innerWidth-cx),Math.max(cy,innerHeight-cy));
+  const H=document.documentElement; H.classList.add('vt-theme');
+  const vt=document.startViewTransition(()=>{ toggleTheme(); });
+  vt.finished.finally(()=>H.classList.remove('vt-theme'));
+  vt.ready.then(()=>document.documentElement.animate({clipPath:['circle(0px at '+cx+'px '+cy+'px)','circle('+R+'px at '+cx+'px '+cy+'px)']},{duration:750,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{});
+}
+
+/* نغمة جرس خفيفة (بعد أول لمسة فقط بسبب سياسات المتصفح) */
+let LXA=null;
+addEventListener('pointerdown',()=>{ try{ if(!LXA) LXA=new (window.AudioContext||window.webkitAudioContext)(); if(LXA.state==='suspended') LXA.resume(); }catch(_){} },{passive:true});
+function lxChime(){
+  try{ if(!LXA||LXA.state!=='running') return; const t=LXA.currentTime;
+    [[1318.5,0],[1760,.12]].forEach(([f,d])=>{ const o=LXA.createOscillator(), g=LXA.createGain(); o.type='sine'; o.frequency.value=f; g.gain.setValueAtTime(0,t+d); g.gain.linearRampToValueAtTime(.07,t+d+.015); g.gain.exponentialRampToValueAtTime(.0001,t+d+.9); o.connect(g).connect(LXA.destination); o.start(t+d); o.stop(t+d+1); });
+  }catch(_){}
+}
+
+/* بطاقة الإشعار الفاخرة داخل التطبيق */
+const LXN={q:[],busy:false,t:null,liveAt:0};
+function luxNotify(title,body,opt){ LXN.q.push(Object.assign({title:title,body:body},opt||{})); if(!LXN.busy) lxnNext(); }
+function luxLive(title,kicker,body,icon,tb){ LXN.liveAt=Date.now(); luxNotify(title,body,{kicker:kicker,icon:icon,tab:tb}); }
+function lxnNext(){
+  const n=LXN.q.shift(); if(!n){ LXN.busy=false; return; } LXN.busy=true;
+  let el=$('lxn'); if(!el){ el=document.createElement('div'); el.id='lxn'; el.setAttribute('role','status'); el.setAttribute('aria-live','polite'); document.body.appendChild(el); }
+  const dur=n.dur||6500;
+  el.innerHTML='<div class="lxn-c"><div class="lxn-ic"><i class="fa-solid '+(n.icon||'fa-bell')+'"></i></div><div class="lxn-b"><div class="lxn-k">'+esc(n.kicker||'إشعار جديد')+' • الآن</div><div class="lxn-t">'+esc(n.title)+'</div>'+(n.body?'<div class="lxn-m">'+esc(n.body)+'</div>':'')+'</div><button type="button" class="lxn-x" aria-label="إغلاق"><i class="fa-solid fa-xmark"></i></button><i class="lxn-pg" style="animation-duration:'+dur+'ms"></i></div>';
+  el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
+  if(!n.quiet){ buzz('ok'); lxChime(); }
+  let closed=false;
+  const close=()=>{ if(closed) return; closed=true; clearTimeout(LXN.t); el.classList.remove('on'); setTimeout(lxnNext,480); };
+  const c=el.querySelector('.lxn-c'); let y0=null;
+  c.onclick=e=>{ if(!e.target.closest('.lxn-x')&&n.tab&&$(n.tab)) tab(n.tab); close(); };
+  c.onpointerdown=e=>{ y0=e.clientY; };
+  c.onpointerup=e=>{ if(y0!==null&&e.clientY-y0<-25){ e.preventDefault(); close(); } y0=null; };
+  LXN.t=setTimeout(close,dur);
+}
+
+/* قصاصات ذهبية احتفالية عند النجاح */
+function luxConfetti(){
+  if(RM()) return;
+  const cv=document.createElement('canvas'); cv.className='lx-conf'; document.body.appendChild(cv);
+  const D=Math.min(devicePixelRatio||1,2), W=innerWidth, H=innerHeight, x=cv.getContext('2d');
+  cv.width=W*D; cv.height=H*D; x.scale(D,D);
+  const C=['#D4AF37','#F3E5AB','#FFF7D6','#B8922A','#E9C964'], P=[];
+  for(let i=0;i<110;i++){ const a=-Math.PI/2+(Math.random()-.5)*2.2, v=6+Math.random()*9; P.push({x:W/2,y:70,vx:Math.cos(a)*v,vy:Math.sin(a)*v*.8,w:5+Math.random()*6,h:3+Math.random()*5,r:Math.random()*6,vr:(Math.random()-.5)*.35,c:C[i%C.length],l:1}); }
+  const t0=performance.now();
+  (function fr(t){
+    x.clearRect(0,0,W,H); let alive=false;
+    for(const p of P){ p.vy+=.28; p.vx*=.985; p.vy*=.985; p.x+=p.vx; p.y+=p.vy; p.r+=p.vr; p.l=Math.max(0,1-(t-t0)/2300);
+      if(p.y<H+20&&p.l>0){ alive=true; x.save(); x.globalAlpha=p.l; x.translate(p.x,p.y); x.rotate(p.r); x.scale(1,Math.cos(p.r*2)); x.fillStyle=p.c; x.fillRect(-p.w/2,-p.h/2,p.w,p.h); x.restore(); } }
+    if(alive) requestAnimationFrame(fr); else cv.remove();
+  })(t0);
+}
+{ const _toast0=toast; toast=function(m){ _toast0(m); if(/✅|🌟/.test(String(m))) luxConfetti(); }; }
+
+/* إضاءة تتبع المؤشر على البطاقات + ميلان ثلاثي الأبعاد للإعلانات المثبّتة (للفأرة) */
+document.addEventListener('pointermove',e=>{
+  if(e.pointerType!=='mouse'||RM()||!e.target.closest) return;
+  const it=e.target.closest('.item');
+  if(it){ const r=it.getBoundingClientRect(); it.style.setProperty('--mx',(e.clientX-r.left)+'px'); it.style.setProperty('--my',(e.clientY-r.top)+'px'); }
+  const c=e.target.closest('.pcard'); if(!c) return;
+  const r=c.getBoundingClientRect(), px=(e.clientX-r.left)/r.width-.5, py=(e.clientY-r.top)/r.height-.5;
+  c.style.transform='perspective(800px) rotateY('+(px*10)+'deg) rotateX('+(-py*8)+'deg) translateY(-4px)';
+},{passive:true});
+document.addEventListener('pointerout',e=>{ const c=e.target.closest&&e.target.closest('.pcard'); if(c&&!c.contains(e.relatedTarget)) c.style.transform=''; },{passive:true});
+
+/* ظهور العناصر بلطف عند التمرير */
+try{
+  const io=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('lx-in'); io.unobserve(en.target); } }),{rootMargin:'0px 0px -8% 0px'});
+  const watch=()=>document.querySelectorAll('.card:not(.lx-rv),.dq:not(.lx-rv)').forEach(el=>{ el.classList.add('lx-rv'); io.observe(el); });
+  watch(); new MutationObserver(watch).observe(document.querySelector('.main'),{childList:true,subtree:true});
+}catch(_){ document.querySelectorAll('.card,.dq').forEach(el=>el.classList.add('lx-in')); }
+
+/* الرأس يصغر بنعومة عند التمرير (مع هامش يمنع الارتجاف عند الحد) */
+{
+  const H=document.documentElement; let tk=false;
+  const upd=()=>{ tk=false; const y=scrollY; if(y>48) H.classList.add('hdr-s'); else if(y<8) H.classList.remove('hdr-s'); };
+  addEventListener('scroll',()=>{ if(!tk){ tk=true; requestAnimationFrame(upd); } },{passive:true});
+  upd();
+}
