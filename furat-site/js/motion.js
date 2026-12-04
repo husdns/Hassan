@@ -16,12 +16,9 @@ function luxInd(){
 {
   const _tab0=tab;
   tab=function(id,btn){
-    const from=curTab, go=()=>{ _tab0(id,btn); luxInd(); };
-    if(!document.startViewTransition||RM()||id===from||!$(id)) return go();
-    const H=document.documentElement, dir=Math.sign(TAB_ORDER.indexOf(id)-TAB_ORDER.indexOf(from));
-    H.style.setProperty('--vtdx',(-dir*40)+'px'); H.classList.add('vt-tab');
-    const vt=document.startViewTransition(()=>{ go(); $(id).style.animation='none'; });
-    vt.finished.finally(()=>H.classList.remove('vt-tab'));
+    /* بلا View Transition: كانت تلتقط صورة للصفحة كاملة في كل تبديل وتسبب تقطيعاً على الهواتف.
+       انتقال .sec في CSS (transform + opacity) يكفي ويبقى على GPU */
+    _tab0(id,btn); luxInd();
   };
 }
 addEventListener('resize',()=>luxInd());
@@ -72,10 +69,10 @@ function lxnNext(){
 function luxConfetti(){
   if(RM()) return;
   const cv=document.createElement('canvas'); cv.className='lx-conf'; document.body.appendChild(cv);
-  const D=Math.min(devicePixelRatio||1,2), W=innerWidth, H=innerHeight, x=cv.getContext('2d');
+  const D=Math.min(devicePixelRatio||1,1.5), W=innerWidth, H=innerHeight, x=cv.getContext('2d');
   cv.width=W*D; cv.height=H*D; x.scale(D,D);
   const C=['#D4AF37','#F3E5AB','#FFF7D6','#B8922A','#E9C964'], P=[];
-  for(let i=0;i<110;i++){ const a=-Math.PI/2+(Math.random()-.5)*2.2, v=6+Math.random()*9; P.push({x:W/2,y:70,vx:Math.cos(a)*v,vy:Math.sin(a)*v*.8,w:5+Math.random()*6,h:3+Math.random()*5,r:Math.random()*6,vr:(Math.random()-.5)*.35,c:C[i%C.length],l:1}); }
+  for(let i=0;i<70;i++){ const a=-Math.PI/2+(Math.random()-.5)*2.2, v=6+Math.random()*9; P.push({x:W/2,y:70,vx:Math.cos(a)*v,vy:Math.sin(a)*v*.8,w:5+Math.random()*6,h:3+Math.random()*5,r:Math.random()*6,vr:(Math.random()-.5)*.35,c:C[i%C.length],l:1}); }
   const t0=performance.now();
   (function fr(t){
     x.clearRect(0,0,W,H); let alive=false;
@@ -84,13 +81,12 @@ function luxConfetti(){
     if(alive) requestAnimationFrame(fr); else cv.remove();
   })(t0);
 }
-{ const _toast0=toast; toast=function(m){ _toast0(m); if(/✅|🌟/.test(String(m))) luxConfetti(); }; }
+/* الاحتفال للنشر فقط، لا لكل رسالة نجاح */
+{ const _toast0=toast; toast=function(m){ _toast0(m); if(/تم النشر|تم نشر/.test(String(m))) luxConfetti(); }; }
 
 /* إضاءة تتبع المؤشر على البطاقات + ميلان ثلاثي الأبعاد للإعلانات المثبّتة (للفأرة) */
 document.addEventListener('pointermove',e=>{
   if(e.pointerType!=='mouse'||RM()||!e.target.closest) return;
-  const it=e.target.closest('.item');
-  if(it){ const r=it.getBoundingClientRect(); it.style.setProperty('--mx',(e.clientX-r.left)+'px'); it.style.setProperty('--my',(e.clientY-r.top)+'px'); }
   const c=e.target.closest('.pcard'); if(!c) return;
   const r=c.getBoundingClientRect(), px=(e.clientX-r.left)/r.width-.5, py=(e.clientY-r.top)/r.height-.5;
   c.style.transform='perspective(800px) rotateY('+(px*10)+'deg) rotateX('+(-py*8)+'deg) translateY(-4px)';
@@ -108,8 +104,8 @@ try{
 {
   const H=document.documentElement; let tk=false;
   const upd=()=>{ tk=false; const y=scrollY; if(y>48) H.classList.add('hdr-s'); else if(y<8) H.classList.remove('hdr-s'); };
-  addEventListener('scroll',()=>{ if(!tk){ tk=true; requestAnimationFrame(upd); } },{passive:true});
-  upd();
+  /* الرأس لم يعد ثابتاً، فلا حاجة لمراقبة التمرير */
+  void upd; void tk;
 }
 
 /* الرابط يعكس التبويب الحالي (#hw ...) فيبقى بعد التحديث ويمكن مشاركته */

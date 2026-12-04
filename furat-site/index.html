@@ -17,9 +17,9 @@
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js">
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js">
 <!-- الخطوط والأيقونات لا تحجب عرض الصفحة (تحميل غير متزامن) -->
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+<noscript><link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
 window.OneSignalDeferred = window.OneSignalDeferred || [];
@@ -34,7 +34,7 @@ OneSignalDeferred.push(async function(OneSignal){
   try { if (!(typeof me !== 'undefined' && me)) OneSignal.Slidedown.promptPush(); } catch(e) {}
 });
 </script>
-<link rel="stylesheet" href="/css/app.css?v=16">
+<link rel="stylesheet" href="/css/app.css?v=17">
 </head>
 <body>
 <div id="lux" aria-hidden="true">
@@ -63,7 +63,7 @@ OneSignalDeferred.push(async function(OneSignal){
   try{ rm=matchMedia('(prefers-reduced-motion: reduce)').matches; seen=sessionStorage.getItem('furat_splash'); }catch(e){}
   if(rm||seen){ L.remove(); H.classList.add('lx-enter'); return; }
   try{ sessionStorage.setItem('furat_splash','1'); }catch(e){}
-  var cv=document.getElementById('luxFx'), x=cv.getContext('2d'), D=Math.min(window.devicePixelRatio||1,2), W=0, Hh=0, P=[], raf=0, t0=Date.now(), ending=false, minT=2700, pr=0;
+  var cv=document.getElementById('luxFx'), x=cv.getContext('2d'), D=Math.min(window.devicePixelRatio||1,1.5), W=0, Hh=0, P=[], raf=0, t0=Date.now(), ending=false, minT=2700, pr=0;
   function rs(){ W=innerWidth; Hh=innerHeight; cv.width=W*D; cv.height=Hh*D; x.setTransform(D,0,0,D,0,0); }
   rs(); addEventListener('resize',rs);
   var sp=document.createElement('canvas'); sp.width=sp.height=32;
@@ -71,9 +71,9 @@ OneSignalDeferred.push(async function(OneSignal){
   g.addColorStop(0,'rgba(255,248,220,1)'); g.addColorStop(.25,'rgba(243,214,120,.9)'); g.addColorStop(.6,'rgba(212,175,55,.25)'); g.addColorStop(1,'rgba(212,175,55,0)');
   sx.fillStyle=g; sx.fillRect(0,0,32,32);
   function mk(b){ return {x:Math.random()*W, y:b?Hh+Math.random()*40:Math.random()*Hh, r:1+Math.random()*3.2, v:.3+Math.random()*1.1, w:Math.random()*6.28, a:.3+Math.random()*.7}; }
-  var N=W<600?50:90; for(var i=0;i<N;i++) P.push(mk(false));
+  var N=W<600?26:60; for(var i=0;i<N;i++) P.push(mk(false));
   function center(){ var e=L.querySelector('.lx-emb').getBoundingClientRect(); return [e.left+e.width/2, e.top+e.height/2]; }
-  function burst(){ var c=center(); for(var i=0;i<120;i++){ var an=Math.random()*6.283, v=2+Math.random()*9; P.push({b:1,x:c[0],y:c[1],vx:Math.cos(an)*v,vy:Math.sin(an)*v,r:1.5+Math.random()*3.5,a:1}); } }
+  function burst(){ var c=center(); for(var i=0;i<60;i++){ var an=Math.random()*6.283, v=2+Math.random()*9; P.push({b:1,x:c[0],y:c[1],vx:Math.cos(an)*v,vy:Math.sin(an)*v,r:1.5+Math.random()*3.5,a:1}); } }
   function fr(t){
     x.clearRect(0,0,W,Hh); x.globalCompositeOperation='lighter';
     for(var i=P.length-1;i>=0;i--){ var p=P[i], al;
@@ -355,7 +355,7 @@ OneSignalDeferred.push(async function(OneSignal){
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<script src="/js/app.js?v=16"></script>
-<script src="/js/motion.js?v=16"></script>
+<script src="/js/app.js?v=17"></script>
+<script src="/js/motion.js?v=17"></script>
 </body>
 </html>
