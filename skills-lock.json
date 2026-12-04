@@ -35,6 +35,13 @@
       "source": "pedronauck/skills",
       "sourceType": "github"
     },
+    "arabic-rtl": {
+      "commit": "f9398f76d1b70f519e12ab294bdc49ab1ca5c9a9",
+      "computedHash": "88c2b611e32c217c643392ea086e0aaac305fa425f721b50a1996987df53d58e",
+      "skillPath": "skills/arabic-rtl/SKILL.md",
+      "source": "AbdelrahmanEL-gendy/claude-arabic-rtl",
+      "sourceType": "github"
+    },
     "architectural-analysis": {
       "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
       "computedHash": "99103ca1031ca6498b91767caa7442ab3b5006b49ed623f1754b0328883a7459",
@@ -47,6 +54,20 @@
       "computedHash": "afe3f7682a5e13ec472213b24502ba4a90e0eb66f25e3ffdea56f5ee16fba0b6",
       "skillPath": "skills/curated/autoresearch/SKILL.md",
       "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "banner-design": {
+      "commit": "6bebbb93e759b849b259e86804f1b281aacd3ddc",
+      "computedHash": "4b22f6f48afc6fcd72e6f3ae106a4dca11b33b88221efded1f5c62d8f9afb50d",
+      "skillPath": ".claude/skills/banner-design/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    },
+    "brand": {
+      "commit": "6bebbb93e759b849b259e86804f1b281aacd3ddc",
+      "computedHash": "b721d41906980d52b9563fe81ecc0fb39785ac12151b936a8080e11c4d4c7b8f",
+      "skillPath": ".claude/skills/brand/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
       "sourceType": "github"
     },
     "brand-storytelling": {
@@ -112,11 +133,32 @@
       "source": "pedronauck/skills",
       "sourceType": "github"
     },
+    "deploy-to-vercel": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "computedHash": "66b99dfa063b1c405155e9bffd99c04ca3e312e81b168d540b757bb194b7400a",
+      "skillPath": "skills/deploy-to-vercel/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
     "deps-update": {
       "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
       "computedHash": "12074a2cda471bb29a7d0b70096cd752245d0692b13b24d1f9a0cd0d379175ee",
       "skillPath": "skills/mine/deps-update/SKILL.md",
       "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "design": {
+      "commit": "6bebbb93e759b849b259e86804f1b281aacd3ddc",
+      "computedHash": "9ae95b3297d9fb2ab5149e46d4819183072f9c977fa9db3df1d87686c57850c3",
+      "skillPath": ".claude/skills/design/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    },
+    "design-system": {
+      "commit": "6bebbb93e759b849b259e86804f1b281aacd3ddc",
+      "computedHash": "41abb7818299cebc9268427cde906e0b382a1710ded84719c1adbf1b21e04a74",
+      "skillPath": ".claude/skills/design-system/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
       "sourceType": "github"
     },
     "deslop": {
@@ -238,6 +280,13 @@
       "source": "pedronauck/skills",
       "sourceType": "github"
     },
+    "impeccable": {
+      "commit": "c709980c8075c30e8b70c964dc52f85d98ba9198",
+      "computedHash": "aa961604eb0ff06cbb77a93957b8cdf3d250a9effcd76ef034f8504ef668a340",
+      "skillPath": ".agents/skills/impeccable/SKILL.md",
+      "source": "pbakaus/impeccable",
+      "sourceType": "github"
+    },
     "inngest": {
       "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
       "computedHash": "e7fb61ad0de9c51860c4f4f2cafd70b6e69ce567152735274839e245385114d0",
@@ -271,6 +320,13 @@
       "computedHash": "58a63ecda867f44cfe27f5af7390caf127d54b676d7924692fb18c0312e133fa",
       "skillPath": "skills/curated/lesson-learned/SKILL.md",
       "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "make-interfaces-feel-better": {
+      "commit": "7e2fab591128e6d41fa03e04f4a4926136c0b3cf",
+      "computedHash": "076aa566b86b44e1691a4167ea88a85d6853c5f2eb00c39cc719ce5fa21d0731",
+      "skillPath": "skills/make-interfaces-feel-better/SKILL.md",
+      "source": "jakubkrehel/make-interfaces-feel-better",
       "sourceType": "github"
     },
     "mermaid-diagrams": {
@@ -420,6 +476,13 @@
       "source": "pedronauck/skills",
       "sourceType": "github"
     },
+    "slides": {
+      "commit": "6bebbb93e759b849b259e86804f1b281aacd3ddc",
+      "computedHash": "059825b15a508a5f1533ab646f968ffcbcdbb8eadd76c2d122151bfbcf19d287",
+      "skillPath": ".claude/skills/slides/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    },
     "spec-peer-review": {
       "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
       "computedHash": "d8c4eea0844b7d431dbabcfb480ee62292be0b008626152ef80cc942c213c84a",
@@ -518,6 +581,20 @@
       "source": "pedronauck/skills",
       "sourceType": "github"
     },
+    "ui-styling": {
+      "commit": "6bebbb93e759b849b259e86804f1b281aacd3ddc",
+      "computedHash": "3f83a2e04d71198be3095a47555d35822e43b6e2015e95b5a4cd2bd8177ae2e0",
+      "skillPath": ".claude/skills/ui-styling/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    },
+    "ui-ux-pro-max": {
+      "commit": "6bebbb93e759b849b259e86804f1b281aacd3ddc",
+      "computedHash": "7fdd2e6d0f3476049f7c9c83645e14ea7cc879babbd41c2348cd5be025644244",
+      "skillPath": ".claude/skills/ui-ux-pro-max/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    },
     "vc-outreach": {
       "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
       "computedHash": "64b550c38e81ec86737df91a763858e210b87cad6f01094efa95f84b7d45d699",
@@ -539,18 +616,46 @@
       "source": "pedronauck/skills",
       "sourceType": "github"
     },
+    "vercel-cli-with-tokens": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "computedHash": "a294080c5464284c5ed06bde9e5bf0fb16981958600f4ae829eaab5d7f17d29a",
+      "skillPath": "skills/vercel-cli-with-tokens/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
     "vercel-composition-patterns": {
-      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
       "computedHash": "f711ed8b16162eaa712abbcdbbae6c926f86c57e60127735fecc3ad0dd85b3fa",
-      "skillPath": "skills/curated/vercel-composition-patterns/SKILL.md",
-      "source": "pedronauck/skills",
+      "skillPath": "skills/composition-patterns/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "vercel-optimize": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "computedHash": "f69b2d70e9928eb4ae0b0acdaabb2ba2f42ba694aa33df52b4ee41e8fb9ced60",
+      "skillPath": "skills/vercel-optimize/SKILL.md",
+      "source": "vercel-labs/agent-skills",
       "sourceType": "github"
     },
     "vercel-react-best-practices": {
-      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
       "computedHash": "7991ed4fbecdac23f47c1a40c243e00a212a9e7f3604db93959b3ae11dffe299",
-      "skillPath": "skills/curated/vercel-react-best-practices/SKILL.md",
-      "source": "pedronauck/skills",
+      "skillPath": "skills/react-best-practices/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "vercel-react-native-skills": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "computedHash": "4c160f1f4e623b989cadb71f42a0813be574d172acf5e32a6411c87f3e28c05a",
+      "skillPath": "skills/react-native-skills/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "vercel-react-view-transitions": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "computedHash": "d5bdffc1f132ae0d6d9260c260ae206d48cd83cb148e3e3b75fc1a3b94b249fa",
+      "skillPath": "skills/react-view-transitions/SKILL.md",
+      "source": "vercel-labs/agent-skills",
       "sourceType": "github"
     },
     "verification-before-completion": {
@@ -567,6 +672,13 @@
       "source": "pedronauck/skills",
       "sourceType": "github"
     },
+    "web-design-guidelines": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "computedHash": "5994e4cfd86144903d2ba750f862b9e36af15e3297aac983679e347b99f6cb71",
+      "skillPath": "skills/web-design-guidelines/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
     "writing-agents-md": {
       "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
       "computedHash": "4247ce119d993a15c4d49ae2bb99633c0810067147934b3efb51d4b5a5c41a89",
@@ -579,6 +691,13 @@
       "computedHash": "054d0502e8adb60b0b62c3b144bae30b27e9bcc3d4089b33404f10b5a9a27bb4",
       "skillPath": "skills/marketing/writing-clearly-and-concisely/SKILL.md",
       "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "writing-guidelines": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "computedHash": "fe1390adbe2f7ba68d5fb85d3b14a1d55e71ce04cff5c175245c550d1c3a6f7e",
+      "skillPath": "skills/writing-guidelines/SKILL.md",
+      "source": "vercel-labs/agent-skills",
       "sourceType": "github"
     },
     "writing-skills": {
