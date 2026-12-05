@@ -673,7 +673,7 @@ input[type=search].fc{padding-inline-start:2.6rem;background:var(--surface) url(
 .ni i{transition:transform 500ms var(--spring-pop)}
 .ni.on i{transform:translateY(-1px) scale(1.1);filter:none}
 .nav:not(.has-ind) .ni.on{background:var(--gold-s)}
-.nav-ind{border-radius:16px;background:var(--gold-s);box-shadow:none;transition:transform 560ms var(--spring),width 560ms var(--spring),height 560ms var(--spring),opacity 200ms}
+.nav-ind{border-radius:16px;background:var(--gold-s);box-shadow:none;transition:transform 480ms var(--spring),width 480ms var(--spring),height 480ms var(--spring),opacity 200ms}
 .nav-ind::after{display:none}
 .nb,[data-theme=dark] .nb{background:#B42318;border-color:var(--ink-s);box-shadow:none;animation:pop 500ms var(--spring-pop)}
 @keyframes pop{from{transform:scale(.6);opacity:0}}
@@ -707,6 +707,7 @@ th.today{background:var(--gold-s)!important}
   .modal{align-items:flex-end;padding:0}
   .mb{max-width:none;max-height:92vh;padding:1.4rem 1.2rem calc(1.4rem + env(safe-area-inset-bottom,0px));border-radius:24px 24px 0 0;animation:sheet-up 560ms var(--spring-soft)}
   .mb::before{content:"";display:block;width:40px;height:5px;margin:-.6rem auto 1rem;border-radius:3px;background:var(--line-2)}
+  .mh{touch-action:none;cursor:grab}
   .modal.closing .mb{animation:sheet-down 240ms var(--ease-drawer) forwards}
   @keyframes sheet-up{from{transform:translateY(100%)}}
   @keyframes sheet-down{to{transform:translateY(100%)}}
@@ -743,15 +744,30 @@ th.today{background:var(--gold-s)!important}
 .vpb{background:var(--gold-s);box-shadow:none}
 .vrlv i,.vpw i.on{background:var(--gold-s)}
 
-/* ---------- الحركة: دخول متتابع بنابض، وانتقال تبويب باتجاه الحركة ---------- */
-.sec{animation:tab-in 560ms var(--spring-soft)}
-.sec>*{animation:rise 620ms var(--spring-soft) backwards}
-.sec>*:nth-child(2){animation-delay:40ms}.sec>*:nth-child(3){animation-delay:80ms}.sec>*:nth-child(4){animation-delay:120ms}.sec>*:nth-child(n+5){animation-delay:160ms}
-.item{animation:rise 620ms var(--spring-soft) backwards}
-.item:nth-child(2){animation-delay:50ms}.item:nth-child(3){animation-delay:100ms}.item:nth-child(4){animation-delay:150ms}.item:nth-child(5){animation-delay:200ms}.item:nth-child(6){animation-delay:250ms}
-.lx-rv{transform:translateY(18px);transition:opacity 500ms var(--ease-out),transform 700ms var(--spring-soft)}
-.lx-enter .main{animation:main-in 800ms .1s var(--spring-soft) backwards}
-.lx-enter .nav{animation:nav-in 800ms .25s var(--spring-soft) backwards}
+/* ---------- الحركة ----------
+   تبديل التبويب يتكرر عشرات المرات يومياً: حركة واحدة قصيرة باتجاه التنقل (280ms)،
+   بلا تتابع ولا ظهور عند التمرير. التتابع محجوز لأول فتح فقط (html.first)،
+   والصف الجديد الذي يصل مباشرة يدخل وحده ويومض مرة ليلفت الانتباه. */
+.sec{animation:tab-in 280ms var(--ease-out)}
+.item,.item.skel{animation:none!important}
+.wel,.pwrap,.empty,.srow{animation:none} /* كانت تعيد دخولها في كل زيارة للتبويب */
+.first .sec>*{animation:rise 640ms var(--spring-soft) backwards}
+.first .sec>*:nth-child(2){animation-delay:50ms}.first .sec>*:nth-child(3){animation-delay:100ms}.first .sec>*:nth-child(n+4){animation-delay:150ms}
+.first .item:nth-child(-n+5){animation:rise 640ms var(--spring-soft) backwards!important}
+.first .item:nth-child(2){animation-delay:60ms!important}.first .item:nth-child(3){animation-delay:120ms!important}.first .item:nth-child(4){animation-delay:180ms!important}.first .item:nth-child(5){animation-delay:240ms!important}
+.item.skel{animation:sk-in 300ms var(--ease-out) backwards!important}
+@keyframes sk-in{from{opacity:0}}
+.item.is-new{animation:row-in 560ms var(--spring-soft) backwards,row-flash 1.8s 200ms var(--ease-out)!important}
+@keyframes row-in{from{opacity:0;transform:translateY(-8px)}}
+.lx-rv,.lx-rv.lx-in{opacity:1;transform:none;transition:none}
+.lx-enter .main{animation:main-in 700ms .1s var(--spring-soft) backwards}
+.lx-enter .nav{animation:nav-in 700ms .2s var(--spring-soft) backwards}
+/* الورقة السفلية تتبع الإصبع عند السحب */
+.mb.dragging{animation:none!important;transition:none!important}
+.mb.snap{transition:transform 420ms var(--spring-soft)!important}
+/* الخروج أسرع من الدخول */
+#toast:not(.show){transition-duration:300ms;transition-timing-function:var(--ease-out)}
+#lxn:not(.on){transition:transform 320ms var(--ease-out),opacity 200ms}
 
 /* شاشة الافتتاح بلا مرشحات ثقيلة */
 .lx-aur{inset:0;filter:none;animation:none;background:radial-gradient(60% 45% at 50% 42%,rgba(212,175,55,.2),transparent 70%),radial-gradient(80% 60% at 50% 100%,rgba(31,78,121,.55),transparent 70%)}
@@ -759,7 +775,7 @@ th.today{background:var(--gold-s)!important}
 .lx-c1,.lx-orb,.lx-logo,.lx-s{filter:none}
 
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
-@keyframes tab-in{from{opacity:0;transform:translateX(var(--dx,0px))}}
+@keyframes tab-in{from{opacity:0;transform:translateX(calc(var(--dx,0px)*.6))}}
 @keyframes main-in{from{opacity:0;transform:translateY(20px)}}
 @keyframes dialog-in{from{opacity:0;transform:translateY(16px) scale(.97)}}
 @keyframes nav-in{from{opacity:0;transform:translateY(120%)}}
@@ -780,12 +796,22 @@ th.today{background:var(--gold-s)!important}
 .tb-act:active{transform:scale(.94)}
 [data-theme=dark] .tb-act{color:#9DC2EA}
 
+.ttl-note{display:flex;align-items:center;gap:.35rem;margin-top:.55rem;font-size:.76rem;color:var(--mut)}
+
+/* التنبيه يأخذ عرض نصه حتى حد معقول، لا نصف الشاشة (كان يلتف في أربعة أسطر) */
+#toast{width:max-content;max-width:min(92vw,460px);text-align:start}
+/* أسفل الشاشة فوق الشريط السفلي: لا يغطي اسم المدرسة، وقريب من مكان الإصبع والنظر */
+#toast{top:auto;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(calc(100% + 140px)) scale(.96)}
+#toast.show{transform:translateX(-50%)}
+@media (min-width:1024px){#toast{bottom:28px;left:calc(50% - 48px)}} /* rtl-audit-ignore */
+#toast span{min-width:0}
+
 /* ============ 8. تقليل الحركة ============ */
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   #lux{display:none}
   .lx-rv{opacity:1;transform:none}
-  body::before,.wel::after,.bp.busy::before,.sk::after,.sec>*,.item{animation:none!important}
+  body::before,.wel::after,.bp.busy::before,.sk::after,.sec>*,.item,.item.is-new,.first .item:nth-child(-n+5){animation:none!important}
   .river path{stroke-dashoffset:0!important}
   .lg-login path{opacity:1}
 }

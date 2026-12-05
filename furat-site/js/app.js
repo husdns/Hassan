@@ -712,7 +712,7 @@ function renderHw(){
       ${canDel(h)?`<button class="edb" data-t="homeworks" data-id="${h.id}"><i class="fa-solid fa-pen"></i> تعديل</button>`:''}
       <div class="who"><img alt="" src="${avatarOf(h.pid)}"><div><div style="font-weight:700;color:var(--navy);font-size:.88rem">مادة ${esc(h.subject)} - ${esc(h.pname||'المدرس')}</div><div style="font-size:.78rem;color:var(--mut)">شعبة: ${esc(h.classType)}</div></div></div>
       <p style="white-space:pre-line;margin-bottom:.4rem">${esc(h.details)}</p>${mediaHtml(h,'homeworks')}
-      <span style="font-size:.75rem;color:var(--red);display:block;margin-top:.5rem"><i class="fa-regular fa-clock"></i> يُحذف تلقائياً بعد شهرين</span>${viewsBadge('homeworks',h.id)}${h.edited?'<span class="vw"><i class="fa-solid fa-pen"></i> معدّل</span>':''}
+      <span class="ttl-note"><i class="fa-regular fa-clock"></i> يُحذف تلقائياً بعد شهرين</span>${viewsBadge('homeworks',h.id)}${h.edited?'<span class="vw"><i class="fa-solid fa-pen"></i> معدّل</span>':''}
     </div>`).join('');
   if(setHtml(f,html)) lazyImgs(f);
   watch();

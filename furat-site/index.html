@@ -34,7 +34,7 @@ OneSignalDeferred.push(async function(OneSignal){
   try { if (!(typeof me !== 'undefined' && me)) OneSignal.Slidedown.promptPush(); } catch(e) {}
 });
 </script>
-<link rel="stylesheet" href="/css/app.css?v=18">
+<link rel="stylesheet" href="/css/app.css?v=19">
 </head>
 <body>
 <div id="lux" aria-hidden="true">
@@ -63,7 +63,7 @@ OneSignalDeferred.push(async function(OneSignal){
   try{ rm=matchMedia('(prefers-reduced-motion: reduce)').matches; seen=sessionStorage.getItem('furat_splash'); }catch(e){}
   if(rm||seen){ L.remove(); H.classList.add('lx-enter'); return; }
   try{ sessionStorage.setItem('furat_splash','1'); }catch(e){}
-  var cv=document.getElementById('luxFx'), x=cv.getContext('2d'), D=Math.min(window.devicePixelRatio||1,1.5), W=0, Hh=0, P=[], raf=0, t0=Date.now(), ending=false, minT=2700, pr=0;
+  var cv=document.getElementById('luxFx'), x=cv.getContext('2d'), D=Math.min(window.devicePixelRatio||1,1.5), W=0, Hh=0, P=[], raf=0, t0=Date.now(), ending=false, minT=2000, pr=0;
   function rs(){ W=innerWidth; Hh=innerHeight; cv.width=W*D; cv.height=Hh*D; x.setTransform(D,0,0,D,0,0); }
   rs(); addEventListener('resize',rs);
   var sp=document.createElement('canvas'); sp.width=sp.height=32;
@@ -357,7 +357,7 @@ OneSignalDeferred.push(async function(OneSignal){
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<script src="/js/app.js?v=18"></script>
-<script src="/js/motion.js?v=18"></script>
+<script src="/js/app.js?v=19"></script>
+<script src="/js/motion.js?v=19"></script>
 </body>
 </html>

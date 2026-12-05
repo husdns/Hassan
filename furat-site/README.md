@@ -19,7 +19,7 @@
 
 1. `index.html` (روابط `app.css` و`app.js` و`motion.js`)
 2. `OneSignalSDKWorker.js` في قائمة `CORE`
-3. `VER` في `OneSignalSDKWorker.js` (الحالي `furat-v18`، التالي `furat-v19`)
+3. `VER` في `OneSignalSDKWorker.js` (الحالي `furat-v19`، التالي `furat-v20`)
 
 ## إعدادات Cloudflare المطلوبة
 
