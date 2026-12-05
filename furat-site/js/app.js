@@ -1031,7 +1031,7 @@ function setTheme(t){
   try{ localStorage.setItem('furat_theme',t); }catch(_){}
   const i=$('themeBtn').firstElementChild; i.className='fa-solid '+(t==='dark'?'fa-sun':'fa-moon');
   i.style.animation='none'; void i.offsetWidth; i.style.animation='icon-swap .3s cubic-bezier(.2,0,0,1)';
-  document.querySelector('meta[name=theme-color]').content=t==='dark'?'#0A1220':'#0B192C';
+  document.querySelector('meta[name=theme-color]').content=t==='dark'?'#0A1220':'#0E1B2C';
 }
 const toggleTheme=()=>buzz('tick')||setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');
 $('themeBtn').firstElementChild.className='fa-solid '+(document.documentElement.getAttribute('data-theme')==='dark'?'fa-sun':'fa-moon');

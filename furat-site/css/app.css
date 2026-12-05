@@ -806,12 +806,55 @@ th.today{background:var(--gold-s)!important}
 @media (min-width:1024px){#toast{bottom:28px;left:calc(50% - 48px)}} /* rtl-audit-ignore */
 #toast span{min-width:0}
 
+/* ---------- أيقونات Lucide داخل <i class="fa-..."> ----------
+   خط واحد بسماكة واحدة لكل الواجهة. الأيقونة النشطة في الشريط تُرسم كأنها تُخطّ باليد. */
+i[class*="fa-"]{display:inline-grid;place-items:center;vertical-align:-.2em;font-style:normal;line-height:1;flex:none}
+i[class*="fa-"]>svg{display:block;width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.ni i[class*="fa-"]>svg{stroke-width:1.75}
+.ni.on i[class*="fa-"]>svg{stroke-width:2;stroke-dasharray:1 0;animation:ic-draw 620ms var(--ease-out)}
+@keyframes ic-draw{from{stroke-dasharray:1 1;stroke-dashoffset:1}to{stroke-dasharray:1 1;stroke-dashoffset:0}}
+.lbtn.ic i[class*="fa-"]>svg,.bchip i[class*="fa-"]>svg,.tb-act i[class*="fa-"]>svg{width:1.25em;height:1.25em}
+/* حقل رفع الفيديو: زر بنفس لغة التصميم بدل زر المتصفح الافتراضي */
+input[type=file].fc{padding:.45rem;cursor:pointer;color:var(--mut);font-size:.85rem}
+input[type=file].fc::file-selector-button{margin-inline-end:.75rem;padding:.55rem 1rem;border:0;border-radius:10px;background:var(--ink-s);color:#fff;font:inherit;font-weight:700;cursor:pointer;transition:background-color 200ms}
+[data-theme=dark] input[type=file].fc::file-selector-button{background:var(--river)}
+@media (hover:hover){input[type=file].fc:hover::file-selector-button{background:var(--river)}}
+
+/* جدول الكادر على الهاتف: كل حساب صف واحد (صورة، اسم ورتبة ومستخدم، أزرار) بلا تمرير أفقي */
+@media (max-width:640px){
+  .tr:has(#staffBody){overflow:visible;box-shadow:none;border-radius:0}
+  .tr:has(#staffBody) table,.tr:has(#staffBody) tbody{display:block;white-space:normal}
+  .tr:has(#staffBody) thead{display:none}
+  #staffBody tr{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"av nm act" "av rl act";column-gap:.75rem;row-gap:.15rem;align-items:center;padding:.8rem .1rem;border-top:1px solid var(--line);background:none}
+  #staffBody tr:first-child{border-top:0}
+  #staffBody td{padding:0;border:0;text-align:start}
+  #staffBody td:nth-child(1){grid-area:av}
+  #staffBody td:nth-child(2){grid-area:nm;font-size:.95rem}
+  #staffBody td:nth-child(3){grid-area:rl;display:flex;gap:.5rem;align-items:center}
+  #staffBody td:nth-child(4){grid-area:rl;justify-self:end;margin-inline-end:.25rem;align-self:center;color:var(--mut);font-size:.8rem;direction:ltr}
+  #staffBody td:nth-child(5){grid-area:act;white-space:nowrap}
+  #staffBody .tb-av{width:42px;height:42px}
+}
+
 /* ============ 8. تقليل الحركة ============ */
+/* اقرأ المزيد */
+.item p[data-cl]{overflow:hidden}
+.item p.clamped{max-height:9.6em;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+.more-btn{display:inline-flex;align-items:center;gap:.35rem;margin:.15rem 0 .5rem;padding:.35rem .1rem;border:0;background:none;color:var(--river);font:600 .88rem/1 inherit;font-family:inherit;cursor:pointer;border-radius:8px;transition:color 160ms var(--ease-out)}
+[data-theme=dark] .more-btn{color:#8FB8E0}
+.more-btn:active{transform:scale(.97)}
+.more-btn>i>svg{transition:transform 320ms var(--ease-out)}
+.more-btn[aria-expanded=true]>i>svg{transform:rotate(180deg)}
+.more-btn:focus-visible{outline:2px solid var(--gold-s);outline-offset:2px}
+select.fc{background-color:var(--surface);color:var(--ink)}
+select.fc option{background:var(--surface);color:var(--ink)}
 @media (prefers-reduced-motion:reduce){
+  .more-btn>i>svg{transition:none}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   #lux{display:none}
   .lx-rv{opacity:1;transform:none}
   body::before,.wel::after,.bp.busy::before,.sk::after,.sec>*,.item,.item.is-new,.first .item:nth-child(-n+5){animation:none!important}
   .river path{stroke-dashoffset:0!important}
+  .ni.on i[class*="fa-"]>svg{animation:none!important}
   .lg-login path{opacity:1}
 }

@@ -1,12 +1,11 @@
 importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");
 
 /* ===== العمل بدون إنترنت (يشترك مع عامل OneSignal في نفس الملف) ===== */
-const VER = 'furat-v19';
+const VER = 'furat-v20';
 /* عند تعديل css/app.css أو js/*.js: ارفع ?v= في index.html وهنا معاً */
-const CORE = ['/', '/manifest.json', '/icon-192.png', '/icon-512.png', '/css/app.css?v=19', '/js/app.js?v=19', '/js/motion.js?v=19'];
+const CORE = ['/', '/manifest.json', '/icon-192.png', '/icon-512.png', '/css/app.css?v=20', '/js/app.js?v=20', '/js/motion.js?v=20'];
 const CSS = [
-  'https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap',
-  'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css'
+  'https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap'
 ];
 const JS = [
   'https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js',

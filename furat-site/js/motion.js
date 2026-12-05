@@ -200,3 +200,67 @@ document.addEventListener('keydown',e=>{
   };
   document.addEventListener('pointerup',end); document.addEventListener('pointercancel',end);
 }
+
+/* صورة مشتركة: الصورة المضغوطة تكبر من مكانها نفسه إلى العارض (FLIP)، وتعود إليه عند الإغلاق */
+{
+  let src=null;
+  document.addEventListener('click',e=>{ const z=e.target.closest&&e.target.closest('.zoomable'); if(z) src=z; },true);
+  const fly=(img,from,dir)=>{
+    const a=from.getBoundingClientRect(), b=img.getBoundingClientRect();
+    if(!a.width||!b.width) return null;
+    const sx=a.width/b.width, sy=a.height/b.height,
+          dx=(a.left+a.width/2)-(b.left+b.width/2), dy=(a.top+a.height/2)-(b.top+b.height/2);
+    const k=[{transform:`translate(${dx}px,${dy}px) scale(${sx},${sy})`,borderRadius:'12px'},{transform:'none',borderRadius:'0'}];
+    return img.animate(dir>0?k:k.reverse(),{duration:dir>0?460:300,easing:dir>0?'cubic-bezier(.32,.72,0,1)':'cubic-bezier(.23,1,.32,1)',fill:'both'});
+  };
+  if(typeof openLb==='function'){
+    const o=openLb;
+    window.openLb=openLb=function(s){
+      const from=src; src=null; o.apply(this,arguments);
+      const img=$('lbImg'); if(!img||!from||RM()||!from.isConnected) return;
+      img.style.animation='none';
+      const go=()=>{ const an=fly(img,from,1); if(an) an.onfinish=()=>an.cancel(); from.style.visibility='hidden'; img._from=from;
+        setTimeout(()=>{ if($('lb').classList.contains('hidden')) from.style.visibility=''; },470); };
+      img.complete&&img.naturalWidth?go():img.addEventListener('load',go,{once:true});
+    };
+  }
+  if(typeof closeLb==='function'){
+    const c=closeLb;
+    window.closeLb=closeLb=function(){
+      const img=$('lbImg'); if(img&&img._closing) return;
+      const from=img&&img._from; if(img) img._from=null;
+      const done=()=>{ if(from) from.style.visibility=''; if(img) img.style.animation=''; };
+      const zoomed=img&&img.style.transform&&!/translate\(0px, ?0px\) scale\(1\)/.test(img.style.transform);
+      if(!from||RM()||!from.isConnected||zoomed){ c.apply(this,arguments); done(); return; }
+      const an=fly(img,from,-1); if(!an){ c.apply(this,arguments); done(); return; }
+      img._closing=true;
+      $('lb').style.transition='background-color 300ms'; $('lb').style.backgroundColor='rgba(0,0,0,0)';
+      an.onfinish=()=>{ img._closing=false; c(); an.cancel(); $('lb').style.backgroundColor=''; $('lb').style.transition=''; done(); };
+    };
+  }
+}
+
+/* «اقرأ المزيد»: النصوص الطويلة فقط تُطوى بزر حقيقي، وتتمدد بسلاسة؛ حالة الفتح تبقى بعد تحديث البيانات */
+{
+  const open=new Set();
+  const clamp=root=>{
+    root.querySelectorAll('.item p[style*="pre-line"]:not([data-cl])').forEach(p=>{
+      const t=p.textContent||'', lines=t.split('\n').length;
+      if(t.length<360&&lines<8) return;
+      const it=p.closest('.item'), id=it&&(it.dataset.vk+':'+it.dataset.vid); p.dataset.cl='1';
+      const b=document.createElement('button'); b.type='button'; b.className='more-btn';
+      const set=on=>{ p.classList.toggle('clamped',!on); b.setAttribute('aria-expanded',on); b.innerHTML=(on?'عرض أقل':'اقرأ المزيد')+' <i class="fa-solid fa-chevron-down"></i>'; };
+      set(open.has(id)); p.after(b);
+      b.addEventListener('click',()=>{
+        const on=p.classList.contains('clamped'); if(id){ on?open.add(id):open.delete(id); }
+        if(RM()){ set(on); return; }
+        const h0=p.offsetHeight; set(on); const h1=p.offsetHeight;
+        p.animate([{height:h0+'px'},{height:h1+'px'}],{duration:on?420:300,easing:'cubic-bezier(.32,.72,0,1)'});
+      });
+    });
+  };
+  ['renderNews','renderHw','renderGrades'].forEach(fn=>{
+    const o=window[fn]; if(typeof o!=='function') return;
+    window[fn]=function(){ const r=o.apply(this,arguments); try{ clamp(document); }catch(_){} return r; };
+  });
+}
