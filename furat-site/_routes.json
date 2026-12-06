@@ -1,1 +1,1 @@
-{"version":1,"include":["/send-push","/upload","/f/*","/delete-file"],"exclude":[]}
+{"version":1,"include":["/send-push","/upload","/f/*","/delete-file","/hw-backup","/hw-backups","/hw-backup-get"],"exclude":[]}

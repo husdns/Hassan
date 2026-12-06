@@ -15,7 +15,16 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const PH = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%231E3E62'/%3E%3Ccircle cx='20' cy='15' r='7' fill='%23F3E5AB'/%3E%3Cpath d='M6 40a14 14 0 0128 0z' fill='%23F3E5AB'/%3E%3C/svg%3E";
 let users = [], news = [], hws = [], me = null, seenNews = null, seenHw = null, tagged = false, usersSig = null;
 const live = {}, bootTs = Date.now();
-const OLD = 60*864e5; /* عمر الأخبار والدرجات قبل الحذف التلقائي: 60 يوماً */
+const OLD = 60*864e5; /* عمر الأخبار والدرجات قبل الحذف التلقائي: 60 يوماً (الواجبات لا تُحذف تلقائياً أبداً) */
+/* ===== الواجبات: تظهر للطلاب 14 يوماً ثم تنتقل للأرشيف وتبقى في قاعدة البيانات بشكل دائم ===== */
+const HW_DAYS=14, HW_TTL=HW_DAYS*864e5;
+/* الوقت يُصحَّح بوقت خادم Firebase: ساعة هاتف خاطئة لا تُخفي واجباً ولا تحذف شيئاً */
+let srvOff=0, srvOk=false; const srvNow=()=>Date.now()+srvOff;
+const PCH='-0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz';
+/* مفاتيح push في Firebase تبدأ بوقت الإنشاء؛ هذا يحوّل وقتاً إلى بادئة مفتاح لجلب نطاق زمني دون فهرس */
+const keyAt=t=>{ let k=''; t=Math.max(0,Math.floor(t)); for(let i=0;i<8;i++){ k=PCH.charAt(t%64)+k; t=Math.floor(t/64); } return k; };
+const hwActive=h=>!!h&&!h.hid&&srvNow()-(+h.ts||0)<=HW_TTL;
+const isMgr=()=>!!me&&me.role==='manager';
 
 /* ===== v2: غير المقروء + الشارات + لوحة الترحيب + هياكل التحميل ===== */
 const seenMem=new Set(), sKey=(k,id)=>'furat_s_'+k+'_'+id;
@@ -160,7 +169,11 @@ const idb=(()=>{
   const tx=async(store,mode,fn)=>{ const d=await open(); return new Promise((res,rej)=>{ const t=d.transaction(store,mode), rq=fn(t.objectStore(store)); t.oncomplete=()=>res(rq&&rq.result); t.onerror=t.onabort=()=>rej(t.error); }); };
   return { get:(s,k)=>tx(s,'readonly',o=>o.get(k)), set:(s,k,v)=>tx(s,'readwrite',o=>o.put(v,k)), del:(s,k)=>tx(s,'readwrite',o=>o.delete(k)), all:s=>tx(s,'readonly',o=>o.getAll()) };
 })();
-const cacheSet=(k,v)=>idb.set('kv',k,v).catch(()=>{});
+/* قبل أول كتابة فوق نسخة الواجبات المحلية: نحفظ النسخة القديمة جانباً لاسترجاع ما حذفه النظام القديم (انظر hwarchive.js) */
+let _stash=null;
+function rescueStash(){ return _stash||(_stash=(async()=>{ try{ if(localStorage.getItem('furat_rescue_v1')) return; const old=await idb.get('kv','hws'), had=await idb.get('kv','hws_rescue'); if(old&&old.length&&!had) await idb.set('kv','hws_rescue',old); }catch(_){} })()); }
+rescueStash();
+const cacheSet=(k,v)=>(k==='hws'?rescueStash():Promise.resolve()).then(()=>idb.set('kv',k,v)).catch(()=>{});
 const cacheGet=k=>idb.get('kv',k).catch(()=>undefined);
 
 /* ===== حالة الاتصال + طابور النشر بدون إنترنت ===== */
@@ -255,13 +268,24 @@ R('news').limitToLast(LIM.news).on('value', s => {
   seenNews = new Set(a.map(x=>x.id)); newsAll = a; news = a; cacheSetD('news',a); purgeOld(); renderNews();
 }, dbErr);
 
-R('homeworks').limitToLast(LIM.homeworks).on('value', s => {
-  live.hws=true; const now=Date.now();
-  hws = toArr(s).filter(h=>{ if(now-h.ts>OLD){ R('homeworks/'+h.id).remove(); R('views/homeworks/'+h.id).remove().catch(()=>{}); deleteFiles(fileKeys(h)); return false; } return true; }).sort((x,y)=>y.ts-x.ts);
+let hwRef=null, hwCut='', hwRaw=[];
+function subHw(){
+  const cut=keyAt(srvNow()-HW_TTL-2*864e5); if(hwRef&&cut===hwCut) return;
+  if(hwRef) hwRef.off(); hwCut=cut;
+  hwRef=R('homeworks').orderByKey().startAt(cut).limitToLast(LIM.homeworks);
+  hwRef.on('value', onHw, dbErr);
+}
+function onHw(s){
+  live.hws=true; hwRaw=toArr(s);
+  hws = hwRaw.filter(hwActive).sort((x,y)=>y.ts-x.ts);
   if(seenHw&&!me&&myClass){ const n=hws.find(x=>!seenHw.has(x.id)&&x.classType===myClass); if(n) luxLive('واجب جديد','مادة '+(n.subject||''),String(n.details||'').slice(0,90),'fa-book-bookmark','tabHw'); }
   seenHw=new Set(hws.map(x=>x.id));
-  cacheSetD('hws',hws); renderHw();
-}, dbErr);
+  cacheSetD('hws',hws); renderHw(); if(typeof archOnLive==='function') archOnLive();
+}
+db.ref('.info/serverTimeOffset').on('value',s=>{ const o=+s.val()||0, moved=Math.abs(o-srvOff)>36e5; srvOff=o; srvOk=true; if(moved){ subHw(); if(hwRaw.length){ hws=hwRaw.filter(hwActive).sort((x,y)=>y.ts-x.ts); renderHw(); } } });
+subHw();
+/* كل 10 دقائق: ما تجاوز 14 يوماً يخرج من القائمة النشطة (يبقى في الأرشيف) */
+setInterval(()=>{ subHw(); const n=hwRaw.filter(hwActive).sort((x,y)=>y.ts-x.ts); if(n.length!==hws.length){ hws=n; renderHw(); } },6e5);
 
 /* ===== الواجهة ===== */
 $('nClass').innerHTML = $('hClass').innerHTML = $('hFilter').innerHTML = $('sFilter').innerHTML = $('gClass').innerHTML = $('gFilter').innerHTML = CLASSES.map(c=>`<option>${c}</option>`).join('');
@@ -273,7 +297,7 @@ function tab(id, btn){
   document.querySelectorAll('.ni').forEach(e=>e.classList.remove('on'));
   const s=$(id); s.style.setProperty('--dx',(-dir*34)+'px'); s.classList.remove('hidden'); s.style.animation='none'; void s.offsetWidth; s.style.animation='';
   (btn || [...document.querySelectorAll('.ni')].find(b=>b.getAttribute('onclick').includes(id)))?.classList.add('on');
-  if(id==='tabStaff') renderStaff();
+  if(id==='tabStaff'){ renderStaff(); if(typeof archOpen==='function') archOpen(); }
   if(id==='tabSched') renderSched();
 }
 
@@ -598,14 +622,14 @@ function renderStats(){
 /* ===== حذف تلقائي للأخبار والدرجات والمواعيد القديمة (يعمل عند دخول المدير/المعاون) ===== */
 let purging=false, sweptOld=false;
 function purgeOld(){
-  if(!isAdmin()||purging) return; purging=true; const now=Date.now(), jobs=[];
+  if(!isAdmin()||purging||!srvOk) return; purging=true; const now=srvNow(), jobs=[];
   newsAll.filter(x=>!x.pinned&&now-x.ts>OLD).forEach(x=>{ jobs.push(R('news/'+x.id).remove(),R('views/news/'+x.id).remove()); deleteFiles(fileKeys(x)); });
   gradesAll.filter(x=>now-x.ts>OLD).forEach(x=>jobs.push(R('grades/'+x.id).remove(),R('views/grades/'+x.id).remove()));
   Object.entries(devices).filter(([,o])=>now-(o.ts||0)>90*864e5).forEach(([id])=>jobs.push(R('devices/'+id).remove()));
   if(!logsPurged){ logsPurged=true; R('logs').orderByChild('ts').endAt(now-OLD).once('value').then(sn=>sn.forEach(c=>{ c.ref.remove(); })).catch(()=>{}); }
   if(!sweptOld){ sweptOld=true;
-    /* القوائم محدودة بآخر العناصر، لذا نفحص أقدم 25 عنصراً مرة واحدة لحذف ما تجاوز 60 يوماً */
-    ['news','homeworks','grades'].forEach(k=>R(k).limitToFirst(25).once('value').then(sn=>sn.forEach(c=>{
+    /* القوائم محدودة بآخر العناصر، لذا نفحص أقدم 25 خبراً/درجة مرة واحدة لحذف ما تجاوز 60 يوماً — الواجبات مستثناة: تُؤرشف ولا تُحذف */
+    ['news','grades'].forEach(k=>R(k).limitToFirst(25).once('value').then(sn=>sn.forEach(c=>{
       const o=c.val()||{}; if(o.pinned||!o.ts||now-o.ts<=OLD) return;
       c.ref.remove(); R('views/'+k+'/'+c.key).remove().catch(()=>{}); deleteFiles(fileKeys(o));
     })).catch(()=>{}));
@@ -674,7 +698,7 @@ async function publish(kind, data, pk, vid, btn, label, pushInfo){
     if(v && v.size>VMAX){ alert('الفيديو أكبر من 90MB'); return false; }
     const images=[...PICS[pk]];
     const video=v?await storeBig(v,btn,4*1024*1024):null;
-    const o={...data,ts:Date.now(),pid:me.id,pname:me.name};
+    const o={...data,ts:Math.round(srvNow()),pid:me.id,pname:me.name};
     if(images.length) o.images=images; if(video) o.video=video;
     if(PDFS[pk]){ const pf=PDFS[pk], u=await storeBig(pf.file,btn,1.5*1024*1024); o.pdf=u.startsWith('/f/')?{name:pf.name,url:u}:{name:pf.name,data:u}; }
     const au=await vrUpload(pk,btn); if(au) o.audio=au;
@@ -699,6 +723,7 @@ async function pubNews(e,mode){
 }
 
 /* ===== الواجبات ===== */
+function hwLeft(h){ const d=Math.ceil((HW_TTL-(srvNow()-(+h.ts||0)))/864e5); return d<=1?'ينتقل إلى الأرشيف خلال يوم':'يبقى ظاهراً '+d+' يوماً ثم يُؤرشف'; }
 function renderHw(){
   const c=$('hFilter').value||CLASSES[0], q=($('qHw').value||'').trim().toLowerCase(), f=$('hwFeed');
   schedBadges(); if(!hws.length&&loading('hws')){ f.innerHTML=SKEL(3); f._h=null; return; }
@@ -708,14 +733,22 @@ function renderHw(){
   const html = l.map((h,i)=>`
     <div class="item hw" data-vk="homeworks" data-vid="${h.id}" style="animation-delay:${Math.min(i,8)*.07}s">
       ${newTag('homeworks',h.id)}
-      ${canDel(h)?`<button class="del" data-t="homeworks" data-id="${h.id}"><i class="fa-solid fa-trash"></i> حذف</button>`:''}
+      ${canDel(h)?(isMgr()?`<button class="del" data-t="homeworks" data-id="${h.id}"><i class="fa-solid fa-trash"></i> حذف</button>`:`<button class="del" data-t="homeworks" data-id="${h.id}"><i class="fa-solid fa-box-archive"></i> أرشفة</button>`):''}
       ${canDel(h)?`<button class="edb" data-t="homeworks" data-id="${h.id}"><i class="fa-solid fa-pen"></i> تعديل</button>`:''}
       <div class="who"><img alt="" src="${avatarOf(h.pid)}"><div><div style="font-weight:700;color:var(--navy);font-size:.88rem">مادة ${esc(h.subject)} - ${esc(h.pname||'المدرس')}</div><div style="font-size:.78rem;color:var(--mut)">شعبة: ${esc(h.classType)}</div></div></div>
       <p style="white-space:pre-line;margin-bottom:.4rem">${esc(h.details)}</p>${mediaHtml(h,'homeworks')}
-      <span class="ttl-note"><i class="fa-regular fa-clock"></i> يُحذف تلقائياً بعد شهرين</span>${viewsBadge('homeworks',h.id)}${h.edited?'<span class="vw"><i class="fa-solid fa-pen"></i> معدّل</span>':''}
+      <span class="ttl-note"><i class="fa-regular fa-clock"></i> ${hwLeft(h)}</span>${viewsBadge('homeworks',h.id)}${h.edited?'<span class="vw"><i class="fa-solid fa-pen"></i> معدّل</span>':''}
     </div>`).join('');
   if(setHtml(f,html)) lazyImgs(f);
   watch();
+}
+/* حذف واجب: المدرس/المعاون ينقله للأرشيف فقط؛ المدير وحده يحذف نهائياً (والمرفقات تبقى لأن نسخاً مؤرشفة قد تستخدمها) */
+function hwRemove(id,it,det){
+  if(isMgr()){
+    R('homeworks/'+id).remove().then(()=>{ R('views/homeworks/'+id).remove().catch(()=>{}); logAct('حذف','homeworks',det); toast('تم حذف الواجب نهائياً'); }).catch(dbErr);
+  } else {
+    R('homeworks/'+id).update({hid:Math.round(srvNow()),hidBy:me.name||''}).then(()=>{ logAct('أرشفة','homeworks',det); toast('تم نقل الواجب إلى الأرشيف'); }).catch(dbErr);
+  }
 }
 async function pubHw(e){
   e.preventDefault();
@@ -732,9 +765,10 @@ document.addEventListener('click', e=>{
   if(ed){ openEditItem(ed.dataset.t,ed.dataset.id); return; }
   const pb=e.target.closest('.pdfbtn');
   if(pb){ openPdf(pb.dataset.id,pb.dataset.act==='dl'); return; }
-  if(d){ if(confirm('هل تريد الحذف؟')){
+  if(d){ if(confirm(d.dataset.t==='homeworks'&&!isMgr()?'إخفاء هذا الواجب عن الطلاب ونقله إلى الأرشيف؟ (الحذف النهائي للمدير فقط)':'هل تريد الحذف؟')){
       const t=d.dataset.t, id=d.dataset.id, it=({news:newsAll,homeworks:hws,grades:gradesAll}[t]||[]).find(x=>x.id===id)||{};
       const det=String(it.content||it.details||it.subject||'').slice(0,80)+(it.pname&&it.pid!==(me&&me.id)?' (ناشره: '+it.pname+')':'');
+      if(t==='homeworks'){ hwRemove(id,it,det); return; }
       R(t+'/'+id).remove().then(()=>{ deleteFiles(fileKeys(it)); R('views/'+t+'/'+id).remove().catch(()=>{}); logAct('حذف',t,det); toast('تم الحذف'); }).catch(dbErr);
     } return; }
   const pn=e.target.closest('.pinb');
@@ -1132,7 +1166,7 @@ refreshPending();
   const [u,n,h,sc,g]=await Promise.all(['users','news','hws','sched','grades'].map(cacheGet));
   if(u&&!live.users){ users=u; if(me){ const f=u.find(x=>x.id===me.id); if(f){ me.avatar=f.avatar; me.name=f.name; me.role=f.role; applySession(); } } }
   if(n&&!live.news) news=n;
-  if(h&&!live.hws) hws=h.filter(x=>Date.now()-x.ts<=OLD);
+  if(h&&!live.hws) hws=h.filter(hwActive);
   if(sc&&!live.sched) sched=sc;
   if(g&&!live.grades) grades=g;
   renderAll();
